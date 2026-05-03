@@ -1,0 +1,4278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySync</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* Processing overlay */
+    .divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  color: #aaa;
+  font-size: 12px;
+}
+ 
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e8e8e8;
+}
+ 
+.upload-zone {
+  border: 2px dashed #dde3f0;
+  border-radius: 10px;
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+ 
+.upload-zone:hover {
+  border-color: #002157;
+  background: #f8f9ff;
+}
+ 
+.upload-zone.dragover {
+  border-color: #C8A951;
+  background: #fffdf0;
+}
+ 
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+ 
+.upload-icon { font-size: 28px; margin-bottom: 8px; }
+ 
+.upload-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #002157;
+  margin-bottom: 4px;
+}
+ 
+.upload-subtitle {
+  font-size: 11px;
+  color: #888;
+}
+ 
+.upload-status {
+  margin-top: 10px;
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: none;
+}
+ 
+.upload-status.processing {
+  background: #e8f0fe;
+  color: #0A3880;
+  display: block;
+}
+ 
+.upload-status.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  display: block;
+}
+ 
+.upload-status.error {
+  background: #ffebee;
+  color: #c62828;
+  display: block;
+}
+ 
+/* Deadlines section */
+.deadlines-section {
+  margin-top: 20px;
+}
+ 
+.deadlines-section h3 {
+  color: #002157;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+ 
+.deadline-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+}
+ 
+.deadline-item:hover { background: #f5f7fa; }
+ 
+.deadline-type-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+ 
+.deadline-type-dot.exam     { background: #c62828; }
+.deadline-type-dot.quiz     { background: #f57f17; }
+.deadline-type-dot.project  { background: #0A3880; }
+.deadline-type-dot.case     { background: #6a1b9a; }
+.deadline-type-dot.homework { background: #2e7d32; }
+.deadline-type-dot.other    { background: #888; }
+ 
+.deadline-title {
+  flex: 1;
+  font-size: 13px;
+  color: #333;
+  font-weight: 600;
+}
+ 
+.deadline-course {
+  font-size: 11px;
+  color: #888;
+}
+ 
+.deadline-date {
+  font-size: 11px;
+  color: #002157;
+  font-weight: 600;
+  white-space: nowrap;
+}
+ 
+.deadline-date.overdue { color: #c62828; }
+.deadline-date.soon    { color: #f57f17; }
+ 
+.btn-delete-deadline {
+  background: none;
+  border: none;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+}
+ 
+.btn-delete-deadline:hover { color: #e53935; }
+ 
+.no-deadlines {
+  color: #aaa;
+  font-size: 13px;
+  text-align: center;
+  padding: 20px;
+}
+.processing-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 33, 87, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  display: none;
+}
+ 
+.processing-overlay.active { display: flex; }
+ 
+.processing-logo {
+  font-size: 48px;
+  margin-bottom: 24px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+ 
+@keyframes pulse {
+  0%, 100% { transform: scale(1);   opacity: 1;   }
+  50%       { transform: scale(1.1); opacity: 0.8; }
+}
+ 
+.processing-title {
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+ 
+.processing-subtitle {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  margin-bottom: 32px;
+}
+ 
+.processing-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 280px;
+}
+ 
+.processing-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.4s ease;
+}
+ 
+.processing-step.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+.processing-step.done {
+  background: rgba(200,169,81,0.15);
+  border: 1px solid rgba(200,169,81,0.3);
+}
+ 
+.step-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+ 
+.processing-step.done .step-icon {
+  background: #C8A951;
+  color: #002157;
+}
+ 
+.step-text {
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+}
+ 
+.processing-step.done .step-text {
+  color: rgba(255,255,255,0.9);
+}
+ 
+/* Plan review modal */
+.plan-review-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1900;
+  display: none;
+  padding: 20px;
+}
+ 
+.plan-review-overlay.active { display: flex; }
+ 
+.plan-review-modal {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 780px;
+  max-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+ 
+.plan-review-header {
+  background: #002157;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+ 
+.plan-review-header h2 {
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+ 
+.plan-review-header p {
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  margin-top: 2px;
+}
+ 
+.plan-review-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  flex: 1;
+  overflow: hidden;
+}
+ 
+/* Left — reasoning panel */
+.reasoning-panel {
+  padding: 24px;
+  border-right: 1px solid #f0f0f0;
+  overflow-y: auto;
+}
+ 
+.reasoning-headline {
+  font-size: 15px;
+  font-weight: 700;
+  color: #002157;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+ 
+.load-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+ 
+.load-badge.normal   { background: #e8f5e9; color: #2e7d32; }
+.load-badge.moderate { background: #fff8e1; color: #f57f17; }
+.load-badge.high     { background: #ffebee; color: #c62828; }
+ 
+.observations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+ 
+.observation-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: #f8f9ff;
+  border-radius: 8px;
+  border-left: 3px solid #002157;
+}
+ 
+.obs-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+ 
+.obs-text {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.5;
+}
+ 
+.warning-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: #fff8e1;
+  border-radius: 8px;
+  border-left: 3px solid #f57f17;
+}
+ 
+.warn-text {
+  font-size: 12px;
+  color: #795548;
+  line-height: 1.5;
+}
+ 
+.reasoning-summary {
+  font-size: 12px;
+  color: #888;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+ 
+/* Right — mini calendar preview */
+.preview-panel {
+  padding: 24px;
+  overflow-y: auto;
+}
+ 
+.preview-panel h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #002157;
+  margin-bottom: 14px;
+}
+ 
+.preview-week {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+ 
+.preview-day {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fafafa;
+}
+ 
+.preview-day.has-exam {
+  background: #ffebee;
+}
+ 
+.preview-day.is-today {
+  background: #e8f0fe;
+  border: 1px solid #002157;
+}
+ 
+.preview-day-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  width: 32px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+ 
+.preview-day.is-today .preview-day-label { color: #002157; }
+.preview-day.has-exam  .preview-day-label { color: #c62828; }
+ 
+.preview-events {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+ 
+.preview-event {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+ 
+.preview-event.study    { background: #e8f0fe; color: #0A3880; }
+.preview-event.training { background: #e8f5e9; color: #2e7d32; }
+.preview-event.exam     { background: #ffebee; color: #c62828; }
+ 
+.preview-rest {
+  font-size: 11px;
+  color: #ccc;
+  font-style: italic;
+}
+ 
+/* Action buttons */
+.plan-review-actions {
+  padding: 16px 24px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  gap: 10px;
+  background: white;
+}
+ 
+.btn-confirm-plan {
+  flex: 2;
+  padding: 12px;
+  background: #002157;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+ 
+.btn-confirm-plan:hover { background: #0A3880; }
+ 
+.btn-negotiate {
+  flex: 1;
+  padding: 12px;
+  background: white;
+  color: #002157;
+  border: 2px solid #002157;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+ 
+.btn-negotiate:hover {
+  background: #f0f4ff;
+}
+ 
+/* Negotiate input — appears below buttons */
+.negotiate-row {
+  padding: 0 24px 16px;
+  display: none;
+  gap: 8px;
+}
+ 
+.negotiate-row.visible { display: flex; }
+ 
+.negotiate-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #dde3f0;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+}
+ 
+.negotiate-row input:focus { border-color: #002157; }
+ 
+.negotiate-row button {
+  padding: 10px 16px;
+  background: #C8A951;
+  color: #002157;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+ 
+/* Negotiate response bubble */
+.negotiate-response {
+  margin: 0 24px 12px;
+  padding: 12px 14px;
+  background: #f8f9ff;
+  border-radius: 10px;
+  border-left: 3px solid #002157;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.5;
+  display: none;
+}
+ 
+.negotiate-response.visible { display: block; }
+ 
+.negotiate-confirm-row {
+  padding: 0 24px 12px;
+  display: none;
+  gap: 8px;
+}
+ 
+.negotiate-confirm-row.visible { display: flex; }
+ 
+.btn-apply-change {
+  flex: 1;
+  padding: 10px;
+  background: #002157;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+ 
+.btn-keep-original {
+  flex: 1;
+  padding: 10px;
+  background: #f0f2f5;
+  color: #555;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    /* ── Top nav ── */
+    .topnav {
+      background: #002157;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+    .topnav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .topnav h1 {
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .topnav-tabs {
+      display: flex;
+      gap: 4px;
+    }
+    .topnav-tab {
+      padding: 6px 14px;
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .topnav-tab.active,
+    .topnav-tab:hover {
+      color: white;
+      background: rgba(255,255,255,0.1);
+    }
+    .topnav-tab.active {
+      color: #C8A951;
+    }
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+    }
+    .user-avatar {
+      width: 30px;
+      height: 30px;
+      background: #C8A951;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #002157;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ── Page panels ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── Setup ── */
+    .setup-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 52px);
+    }
+    .setup-card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      width: 400px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .setup-logo {
+    width: 80px; height: 80px;
+    border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .setup-logo span { font-size: 28px; }
+    .setup-card h2 {
+      color: #002157;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .setup-card p {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #002157;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .setup-card input,
+    .setup-card select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dde3f0;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .setup-card input:focus,
+    .setup-card select:focus { border-color: #002157; }
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: #002157;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .setup-error {
+      color: #e53935;
+      font-size: 12px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    /* ── Auth tabs ── */
+    .auth-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #eef1f6;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 10px 0;
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #999;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+    }
+    .auth-tab.active {
+      color: #002157;
+      border-bottom-color: #002157;
+    }
+    .auth-tab:hover:not(.active) {
+      color: #555;
+    }
+
+    /* ── Password field ── */
+    .password-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .password-wrap input {
+      width: 100%;
+      padding: 10px 60px 10px 12px;
+      border: 1px solid #dde3f0;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 0;
+    }
+    .password-wrap input:focus {
+      border-color: #002157;
+    }
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #002157;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Auth footer ── */
+    .auth-footer {
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      margin-top: 20px;
+    }
+    .auth-footer a {
+      color: #002157;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Sport selection grid ── */
+    .sport-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sport-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 16px 8px;
+      border: 2px solid #eef1f6;
+      border-radius: 12px;
+      background: white;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      transition: all 0.2s;
+    }
+    .sport-option:hover {
+      border-color: #002157;
+      background: #f8f9ff;
+    }
+    .sport-option.selected {
+      border-color: #002157;
+      background: #002157;
+      color: white;
+    }
+    .sport-icon { font-size: 28px; }
+
+    /* ── Deadline form inside course card ── */
+    .add-deadline-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .add-deadline-row select,
+    .add-deadline-row input {
+      padding: 6px 8px;
+      border: 1px solid #dde3f0;
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+    }
+    .add-deadline-row select:focus,
+    .add-deadline-row input:focus {
+      border-color: #002157;
+    }
+    .add-deadline-row select {
+      width: 110px;
+    }
+    .add-deadline-row input[type="text"] {
+      flex: 1;
+      min-width: 100px;
+    }
+    .add-deadline-row input[type="date"] {
+      width: 140px;
+    }
+    .add-deadline-row button {
+      padding: 6px 12px;
+      background: #002157;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .course-deadlines {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eef1f6;
+    }
+    .course-deadlines-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #002157;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .course-deadline-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 12px;
+      color: #444;
+    }
+    .course-deadline-item .deadline-type-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── Deadline topic picker ── */
+    .deadline-topic-picker {
+      margin-top: 4px;
+      padding: 8px 10px;
+      background: #f8f9ff;
+      border-radius: 8px;
+      border: 1px solid #eef1f6;
+    }
+    .deadline-topic-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .topic-check-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      background: white;
+      border: 1px solid #dde3f0;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #444;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .topic-check-label:has(input:checked) {
+      background: #002157;
+      border-color: #002157;
+      color: white;
+    }
+    .topic-check-label input {
+      display: none;
+    }
+
+    /* ── Calendar layout ── */
+    .cal-layout {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 0;
+      height: calc(100vh - 52px);
+    }
+
+    /* ── Calendar main ── */
+    .cal-main {
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border-right: 1px solid #e0e0e0;
+      overflow: hidden;
+    }
+
+    .cal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .cal-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-today {
+      padding: 6px 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: white;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #333;
+    }
+    .btn-today:hover { background: #f5f5f5; }
+
+    .btn-nav {
+      width: 28px; height: 28px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: white;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+    }
+    .btn-nav:hover { background: #f5f5f5; }
+
+    .cal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #002157;
+    }
+
+    .view-switcher {
+      display: flex;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .view-btn {
+      padding: 5px 14px;
+      background: white;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      color: #555;
+      border-right: 1px solid #ddd;
+    }
+    .view-btn:last-child { border-right: none; }
+    .view-btn.active {
+      background: #002157;
+      color: white;
+      font-weight: 600;
+    }
+    .view-btn:hover:not(.active) { background: #f5f5f5; }
+
+    /* ── Month view ── */
+    .month-grid {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .month-header-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-bottom: 1px solid #e8e8e8;
+      background: #fafafa;
+    }
+
+    .month-day-header {
+      padding: 8px 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 0.5px;
+    }
+
+    .month-body {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    .month-cell {
+      min-height: 110px;
+      border-right: 1px solid #e8e8e8;
+      border-bottom: 1px solid #e8e8e8;
+      padding: 4px;
+      position: relative;
+    }
+
+    .month-cell:nth-child(7n) { border-right: none; }
+
+    .month-cell.other-month .cell-date { color: #ccc; }
+
+    .month-cell.today {
+      background: #f0f4ff;
+    }
+
+    .cell-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      padding: 2px 4px;
+      margin-bottom: 2px;
+      display: inline-block;
+    }
+
+    .month-cell.today .cell-date {
+      background: #002157;
+      color: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .event-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      cursor: pointer;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .event-pill.study {
+      background: #e8f0fe;
+      color: #0A3880;
+      border-left: 3px solid #0A3880;
+    }
+    .event-pill.training {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 3px solid #2e7d32;
+    }
+    .event-pill.exam {
+      background: #ffebee;
+      color: #c62828;
+      border-left: 3px solid #c62828;
+      font-weight: 700;
+    }
+    .event-pill:hover { opacity: 0.8; }
+
+    /* ── Week view ── */
+    .week-grid {
+      flex: 1;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .week-header-row {
+      display: grid;
+      grid-template-columns: 60px repeat(7, 1fr);
+      border-bottom: 2px solid #e8e8e8;
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 10;
+    }
+
+    .week-time-col { border-right: 1px solid #e8e8e8; }
+
+    .week-day-header {
+      padding: 10px 6px;
+      text-align: center;
+      border-right: 1px solid #e8e8e8;
+    }
+
+    .week-day-name {
+      font-size: 11px;
+      color: #888;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .week-day-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: #333;
+      margin-top: 2px;
+    }
+
+    .week-day-header.today .week-day-num {
+      background: #002157;
+      color: white;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px auto 0;
+      font-size: 16px;
+    }
+
+    .week-body {
+      display: grid;
+      grid-template-columns: 60px repeat(7, 1fr);
+      min-height: 600px;
+    }
+
+    .week-time-label {
+      padding: 4px 8px;
+      font-size: 10px;
+      color: #aaa;
+      text-align: right;
+      border-right: 1px solid #e8e8e8;
+      border-bottom: 1px solid #f0f0f0;
+      height: 50px;
+    }
+
+    .week-cell {
+      border-right: 1px solid #e8e8e8;
+      border-bottom: 1px solid #f0f0f0;
+      height: 50px;
+      padding: 2px;
+      position: relative;
+    }
+
+    .week-cell.today-col { background: #fafcff; }
+
+    .week-event {
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .week-event.study    { background: #e8f0fe; color: #0A3880; }
+    .week-event.training { background: #e8f5e9; color: #2e7d32; }
+    .week-event.exam     { background: #ffebee; color: #c62828; font-weight: 700; }
+
+    /* ── Agenda view ── */
+    .agenda-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 24px;
+      display: none;
+    }
+
+    .agenda-group { margin-bottom: 20px; }
+
+    .agenda-date-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: #002157;
+      padding: 6px 0;
+      border-bottom: 1px solid #e8e8e8;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .agenda-date-header.today-header {
+      color: #002157;
+    }
+
+    .agenda-today-badge {
+      background: #002157;
+      color: white;
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 11px;
+    }
+
+    .agenda-event {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .agenda-event:hover { background: #f5f7fa; }
+
+    .agenda-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .agenda-event.study    .agenda-dot { background: #0A3880; }
+    .agenda-event.training .agenda-dot { background: #2e7d32; }
+    .agenda-event.exam     .agenda-dot { background: #c62828; }
+
+    .agenda-event-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      flex: 1;
+    }
+
+    .agenda-event.exam .agenda-event-title { color: #c62828; }
+
+    .agenda-event-meta {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .agenda-empty {
+      color: #aaa;
+      font-size: 13px;
+      padding: 6px 22px;
+    }
+
+    /* ── Right sidebar ── */
+    .cal-sidebar {
+      background: white;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    /* Mini calendar */
+    .mini-cal { margin-bottom: 20px; }
+
+    .mini-cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .mini-cal-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #002157;
+    }
+
+    .mini-nav {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #888;
+      font-size: 14px;
+      padding: 2px 6px;
+    }
+
+    .mini-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+    }
+
+    .mini-day-header {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #aaa;
+      padding: 3px 0;
+    }
+
+    .mini-day {
+      text-align: center;
+      font-size: 11px;
+      padding: 4px 2px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .mini-day:hover { background: #f0f0f0; }
+    .mini-day.other { color: #ccc; }
+    .mini-day.today {
+      background: #002157;
+      color: white;
+      font-weight: 700;
+    }
+    .mini-day.has-event {
+      font-weight: 700;
+      color: #0A3880;
+    }
+    .mini-day.selected {
+      background: #e8f0fe;
+      color: #0A3880;
+      font-weight: 700;
+    }
+
+    /* Calendars list (like Canvas) */
+    .cal-list-section { margin-top: 8px; }
+
+    .cal-list-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cal-list-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .cal-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── Tutor page ── */
+    .tutor-page {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      height: calc(100vh - 52px);
+      overflow: hidden;
+    }
+    .tutor-sidebar {
+      background: #0a1628;
+      color: #c8d6e5;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      overflow-y: auto;
+    }
+    .tutor-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .tutor-logo {
+      width: 42px; height: 42px;
+      background: #1a2744;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .tutor-brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: white;
+    }
+    .tutor-brand-sub {
+      font-size: 11px;
+      color: #7a8ba3;
+    }
+    .tutor-section-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #5a6d82;
+      margin-bottom: 10px;
+    }
+    .tutor-suggest {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      background: #1a2744;
+      border: 1px solid #243352;
+      border-radius: 8px;
+      color: #c8d6e5;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: all 0.2s;
+    }
+    .tutor-suggest:hover {
+      background: #243352;
+      border-color: #C8A951;
+      color: white;
+    }
+    .tutor-info {
+      margin-top: auto;
+    }
+    .tutor-info p {
+      font-size: 12px;
+      color: #5a6d82;
+      line-height: 1.6;
+    }
+    .tutor-main {
+    display: flex;
+    flex-direction: column;
+    background: #f0f2f5;
+    min-height: 0;
+    overflow: hidden;
+    }
+    .tutor-messages {
+    flex: 1;
+    overflow-y: scroll;
+    padding: 32px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+}
+    .tutor-welcome {
+      text-align: center;
+      padding: 60px 40px;
+      color: #666;
+    }
+    .tutor-welcome h3 {
+      color: #0a1628;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .tutor-welcome p {
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .tutor-bubble {
+      max-width: 680px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .tutor-bubble.user {
+      background: #002157;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .tutor-bubble.assistant {
+      background: white;
+      color: #1a1a1a;
+      border: 1px solid #e0e3e8;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .tutor-bubble.thinking {
+      background: white;
+      color: #888;
+      border: 1px solid #e0e3e8;
+      align-self: flex-start;
+      font-style: italic;
+    }
+    .tutor-input-area {
+      padding: 16px 48px 24px;
+      background: #f0f2f5;
+    }
+    .tutor-input-row {
+      display: flex;
+      gap: 10px;
+      background: white;
+      border: 2px solid #dde3f0;
+      border-radius: 12px;
+      padding: 6px 6px 6px 16px;
+      transition: border-color 0.2s;
+    }
+    .tutor-input-row:focus-within {
+      border-color: #0a1628;
+    }
+    .tutor-input-row input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background: transparent;
+    }
+    .tutor-input-row button {
+      padding: 10px 24px;
+      background: #0a1628;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .tutor-input-row button:hover {
+      background: #1a2744;
+    }
+
+    /* ── Courses page ── */
+    .courses-page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .courses-page h2 {
+      color: #002157;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .courses-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .add-course-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #e8e8e8;
+    }
+
+    .add-course-card h3 {
+      color: #002157;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .add-course-card select,
+    .add-course-card input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #dde3f0;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      margin-bottom: 12px;
+      background: white;
+    }
+
+    .add-course-card select:focus,
+    .add-course-card input:focus { border-color: #002157; }
+
+    .btn-add {
+      width: 100%;
+      padding: 10px;
+      background: #002157;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .generating-msg {
+      font-size: 12px;
+      color: #888;
+      font-style: italic;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .add-course-error {
+      color: #e53935;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    /* Course cards */
+    .course-card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid #e8e8e8;
+    }
+
+    .course-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .course-card-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #002157;
+    }
+
+    .course-card-meta {
+      font-size: 12px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: #ccc;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .btn-remove:hover { color: #e53935; }
+
+    .topics-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .topics-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .topic-chip {
+      background: #e8f0fe;
+      color: #0A3880;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .topic-chip button {
+      background: none;
+      border: none;
+      color: #0A3880;
+      cursor: pointer;
+      font-size: 13px;
+      opacity: 0.5;
+      padding: 0;
+      line-height: 1;
+    }
+    .topic-chip button:hover { opacity: 1; }
+
+    .add-topic-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .add-topic-row input {
+      flex: 1;
+      padding: 5px 10px;
+      border: 1px solid #dde3f0;
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .add-topic-row input:focus { border-color: #002157; }
+
+    .add-topic-row button {
+      padding: 5px 12px;
+      background: #002157;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-courses {
+      color: #aaa;
+      font-size: 13px;
+      text-align: center;
+      padding: 40px;
+    }
+
+    /* ── Floating chat button ── */
+    .fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 52px;
+      height: 52px;
+      background: #C8A951;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      z-index: 500;
+      font-size: 22px;
+      border: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0;
+      color: #aaa;
+      font-size: 12px;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e8e8e8;
+    }
+    .upload-zone {
+      border: 2px dashed #dde3f0;
+      border-radius: 10px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .upload-zone:hover { border-color: #002157; background: #f8f9ff; }
+    .upload-zone.dragover { border-color: #C8A951; background: #fffdf0; }
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .upload-icon { font-size: 28px; margin-bottom: 8px; }
+    .upload-title { font-size: 13px; font-weight: 700; color: #002157; margin-bottom: 4px; }
+    .upload-subtitle { font-size: 11px; color: #888; }
+    .upload-status { margin-top: 10px; font-size: 12px; padding: 8px 12px; border-radius: 6px; display: none; }
+    .upload-status.processing { background: #e8f0fe; color: #0A3880; display: block; }
+    .upload-status.success    { background: #e8f5e9; color: #2e7d32; display: block; }
+    .upload-status.error      { background: #ffebee; color: #c62828; display: block; }
+    .deadlines-section { margin-top: 20px; }
+    .deadlines-section h3 { color: #002157; font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+    .deadline-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: #fafafa;
+      border: 1px solid #f0f0f0;
+    }
+    .deadline-item:hover { background: #f5f7fa; }
+    .deadline-type-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .deadline-type-dot.exam     { background: #c62828; }
+    .deadline-type-dot.quiz     { background: #f57f17; }
+    .deadline-type-dot.project  { background: #0A3880; }
+    .deadline-type-dot.case     { background: #6a1b9a; }
+    .deadline-type-dot.homework { background: #2e7d32; }
+    .deadline-type-dot.other    { background: #888; }
+    .deadline-title  { flex: 1; font-size: 13px; color: #333; font-weight: 600; }
+    .deadline-course { font-size: 11px; color: #888; }
+    .deadline-date   { font-size: 11px; color: #002157; font-weight: 600; white-space: nowrap; }
+    .deadline-date.overdue { color: #c62828; }
+    .deadline-date.soon    { color: #f57f17; }
+    .btn-delete-deadline { background: none; border: none; color: #ccc; cursor: pointer; font-size: 14px; line-height: 1; padding: 0 2px; }
+    .btn-delete-deadline:hover { color: #e53935; }
+    .no-deadlines { color: #aaa; font-size: 13px; text-align: center; padding: 20px; }
+
+    .fab:hover {
+      transform: scale(1.08);
+      background: #b8992f;
+    }
+
+    /* ── Chat drawer ── */
+    .chat-drawer {
+      position: fixed;
+      bottom: 88px;
+      right: 28px;
+      width: 360px;
+      height: 520px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 499;
+    }
+
+    .chat-drawer.open { display: flex; }
+
+    .chat-drawer-header {
+      background: #002157;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-drawer-header h3 {
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .chat-drawer-header p {
+      color: rgba(255,255,255,0.5);
+      font-size: 11px;
+    }
+
+    .btn-close-chat {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .bubble.user {
+      background: #002157;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 3px;
+    }
+
+    .bubble.assistant {
+      background: #f0f2f5;
+      color: #333;
+      align-self: flex-start;
+      border-bottom-left-radius: 3px;
+    }
+
+    .bubble.thinking {
+      background: #f0f2f5;
+      color: #999;
+      align-self: flex-start;
+      font-style: italic;
+    }
+
+    .plan-ready-card {
+      background: #002157;
+      border-radius: 10px;
+      padding: 12px;
+      align-self: flex-start;
+      max-width: 90%;
+    }
+
+    .plan-ready-card p {
+      color: white;
+      font-size: 12px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .plan-ready-card button {
+      background: #C8A951;
+      color: #002157;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .chat-input-row {
+      padding: 10px 12px;
+      border-top: 1px solid #eee;
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #dde3f0;
+      border-radius: 20px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .chat-input-row input:focus { border-color: #002157; }
+
+    .chat-input-row button {
+      width: 34px;
+      height: 34px;
+      background: #002157;
+      color: #C8A951;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .chat-input-row button:disabled { opacity: 0.4; }
+
+    /* Quick actions */
+    .quick-actions {
+      display: flex;
+      gap: 6px;
+      padding: 0 12px 8px;
+      flex-wrap: wrap;
+    }
+
+    .qa-btn {
+      padding: 4px 10px;
+      background: #f0f2f5;
+      border: 1px solid #dde3f0;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #002157;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .qa-btn:hover { background: #e8f0fe; }
+
+    /* Event detail popup */
+    .event-popup {
+      position: fixed;
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      width: 260px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      z-index: 600;
+      display: none;
+    }
+
+    .event-popup h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #002157;
+      margin-bottom: 4px;
+    }
+
+    .event-popup p {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+
+    .popup-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-edit-event {
+      flex: 1;
+      padding: 7px;
+      background: #002157;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-delete-event {
+      flex: 1;
+      padding: 7px;
+      background: #ffebee;
+      color: #e53935;
+      border: 1px solid #e53935;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-close-popup {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #aaa;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<!-- Processing overlay -->
+<div class="processing-overlay" id="processing-overlay">
+  <div class="processing-logo">🤖</div>
+  <div class="processing-title">Building your plan...</div>
+  <div class="processing-subtitle">
+    Your agent is analyzing your schedule
+  </div>
+  <div class="processing-steps" id="processing-steps"></div>
+</div>
+ 
+<!-- Plan review modal -->
+<div class="plan-review-overlay" id="plan-review-overlay">
+  <div class="plan-review-modal">
+ 
+    <div class="plan-review-header">
+      <div>
+        <h2>Your plan is ready for review</h2>
+        <p>Review the agent's reasoning before applying to calendar</p>
+      </div>
+    </div>
+ 
+    <div class="plan-review-body">
+ 
+      <!-- Left: reasoning -->
+      <div class="reasoning-panel">
+        <div class="load-badge" id="review-load-badge">Normal load</div>
+        <div class="reasoning-headline" id="review-headline"></div>
+        <div class="observations-list"  id="review-observations"></div>
+        <div id="review-warnings"></div>
+        <div class="reasoning-summary"  id="review-summary"></div>
+      </div>
+ 
+      <!-- Right: mini calendar preview -->
+      <div class="preview-panel">
+        <h3>Weekly preview</h3>
+        <div class="preview-week" id="preview-week"></div>
+      </div>
+ 
+    </div>
+ 
+    <!-- Negotiate response -->
+    <div class="negotiate-response" id="negotiate-response"></div>
+ 
+    <!-- Negotiate confirm -->
+    <div class="negotiate-confirm-row" id="negotiate-confirm-row">
+      <button class="btn-apply-change"
+              onclick="applyNegotiatedChange()">
+        Yes, update it
+      </button>
+      <button class="btn-keep-original"
+              onclick="keepOriginalPlan()">
+        Keep original
+      </button>
+    </div>
+ 
+    <!-- Actions -->
+    <div class="plan-review-actions">
+      <button class="btn-confirm-plan"
+              onclick="confirmPlan()">
+        ✓ Yes, apply to calendar
+      </button>
+      <button class="btn-negotiate"
+              id="btn-negotiate"
+              onclick="showNegotiateInput()">
+        I want to adjust this
+      </button>
+    </div>
+ 
+    <!-- Negotiate input -->
+    <div class="negotiate-row" id="negotiate-row">
+      <input type="text"
+             id="negotiate-input"
+             placeholder="e.g. I want to train more / move study to Friday...">
+      <button onclick="submitNegotiation()">Send</button>
+    </div>
+ 
+  </div>
+</div>
+ 
+<body>
+
+<!-- Top nav -->
+<div class="topnav" id="topnav" style="display:none">
+  <div class="topnav-left">
+    <h1 style="display:flex;align-items:center;gap:8px">
+  <img src="logo.png" alt="StudySync" style="width:32px;height:32px;object-fit:contain">
+  StudySync
+</h1>
+    <div class="topnav-tabs">
+      <div class="topnav-tab active" onclick="showPage('calendar')">
+        Calendar
+      </div>
+      <div class="topnav-tab" onclick="showPage('courses')">
+        My Courses
+      </div>
+      <div class="topnav-tab" onclick="showPage('tutor')">
+        Tutor
+      </div>
+    </div>
+  </div>
+  <div class="user-badge">
+    <div class="user-avatar" id="nav-avatar">A</div>
+    <span id="nav-name">Student</span>
+  </div>
+</div>
+
+<!-- Auth page — Login / Register -->
+<div class="page active" id="page-auth">
+  <div class="setup-wrap">
+    <div class="setup-card">
+      <div class="setup-logo"><img src="logo.png" alt="StudySync" style="width:80px;height:80px;object-fit:contain"></div>
+      <h2>StudySync</h2>
+
+      <!-- Tab switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login"
+                onclick="showAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register"
+                onclick="showAuthTab('register')">Register</button>
+      </div>
+
+      <!-- Login form -->
+      <div id="form-login">
+        <label class="field-label">AUI EMAIL</label>
+        <input type="email" id="login-email" placeholder="yourname@aui.ma">
+
+        <label class="field-label">PASSWORD</label>
+        <div class="password-wrap">
+          <input type="password" id="login-password" placeholder="Enter password">
+          <button class="pw-toggle" onclick="togglePw('login-password', this)" type="button">Show</button>
+        </div>
+
+        <p class="setup-error" id="login-error"></p>
+        <button class="btn-primary" onclick="loginUser()">
+          Sign In
+        </button>
+      </div>
+
+      <!-- Register form (hidden by default) -->
+      <div id="form-register" style="display:none">
+        <label class="field-label">FULL NAME</label>
+        <input type="text" id="s-name" placeholder="Your full name">
+
+        <label class="field-label">AUI EMAIL</label>
+        <input type="email" id="s-email" placeholder="yourname@aui.ma">
+
+        <label class="field-label">PASSWORD</label>
+        <div class="password-wrap">
+          <input type="password" id="s-password" placeholder="Create a password (min 6 chars)">
+          <button class="pw-toggle" onclick="togglePw('s-password', this)" type="button">Show</button>
+        </div>
+
+        <label class="field-label">CONFIRM PASSWORD</label>
+        <div class="password-wrap">
+          <input type="password" id="s-password2" placeholder="Confirm your password">
+          <button class="pw-toggle" onclick="togglePw('s-password2', this)" type="button">Show</button>
+        </div>
+
+        <p class="setup-error" id="setup-error"></p>
+        <button class="btn-primary" onclick="createUser()">
+          Create Account
+        </button>
+      </div>
+
+      <p class="auth-footer" id="auth-footer">
+        Don't have an account?
+        <a href="#" onclick="showAuthTab('register'); return false;">Register here</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Sport selection page — shown after registration -->
+<div class="page" id="page-sport">
+  <div class="setup-wrap">
+    <div class="setup-card">
+      <div class="setup-logo"><span>🏅</span></div>
+      <h2>Select Your Sport</h2>
+      <p style="color:#888;font-size:13px;margin-bottom:20px">
+        This helps the agent plan your training sessions
+      </p>
+
+      <div class="sport-grid" id="sport-grid">
+        <button class="sport-option" onclick="selectSport(this, 'basketball')">
+          <span class="sport-icon">🏀</span>
+          <span>Basketball</span>
+        </button>
+        <button class="sport-option" onclick="selectSport(this, 'football')">
+          <span class="sport-icon">⚽</span>
+          <span>Football</span>
+        </button>
+        <button class="sport-option" onclick="selectSport(this, 'tennis')">
+          <span class="sport-icon">🎾</span>
+          <span>Tennis</span>
+        </button>
+        <button class="sport-option" onclick="selectSport(this, 'swimming')">
+          <span class="sport-icon">🏊</span>
+          <span>Swimming</span>
+        </button>
+        <button class="sport-option" onclick="selectSport(this, 'track')">
+          <span class="sport-icon">🏃</span>
+          <span>Track & Field</span>
+        </button>
+        <button class="sport-option" onclick="selectSport(this, 'volleyball')">
+          <span class="sport-icon">🏐</span>
+          <span>Volleyball</span>
+        </button>
+      </div>
+
+      <p class="setup-error" id="sport-error"></p>
+      <button class="btn-primary" onclick="confirmSport()" style="margin-top:16px">
+        Continue
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Calendar page -->
+<!-- Guide page — shown after sport selection for new users -->
+<div class="page" id="page-guide">
+  <div class="setup-wrap">
+    <div class="setup-card" style="width:480px">
+      <div class="setup-logo"><img src="logo.png" alt="StudySync" style="width:80px;height:80px;object-fit:contain"></div>
+      <h2>Welcome to StudySync</h2>
+      <p style="color:#888;font-size:13px;margin-bottom:20px">
+        Here's how to get the most out of your assistant
+      </p>
+
+      <div style="text-align:left;font-size:13px;color:#444;line-height:1.8">
+        <div style="margin-bottom:16px">
+          <div style="font-weight:700;color:#002157;margin-bottom:4px">1. Add your courses</div>
+          Go to <strong>My Courses</strong>, select your department and course.
+          The AI will generate study topics — you can edit, remove, or add your own.
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div style="font-weight:700;color:#002157;margin-bottom:4px">2. Add your deadlines</div>
+          Inside each course card, add your exams, quizzes, projects, and assignments
+          with their due dates. This is what drives the smart planning.
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div style="font-weight:700;color:#002157;margin-bottom:4px">3. Generate your plan</div>
+          Open the chat and say <strong>"generate my plan"</strong>.
+          The agent analyzes your deadlines and creates a balanced weekly schedule.
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div style="font-weight:700;color:#002157;margin-bottom:4px">4. Chat with your tutor</div>
+          Ask anything: <strong>"Explain Gradient Descent"</strong>,
+          <strong>"Give me practice questions"</strong>,
+          <strong>"Help me study for my midterm"</strong>.
+          The agent remembers your conversation.
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div style="font-weight:700;color:#002157;margin-bottom:4px">5. Negotiate your plan</div>
+          Don't like the schedule? Say <strong>"I want to train more on Friday"</strong>
+          or <strong>"Move my study to Thursday"</strong>.
+          The agent will suggest changes and warn about load impact.
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="dismissGuide()" style="margin-top:8px">
+        Got it, let's go
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-calendar">
+  <div class="cal-layout">
+
+    <!-- Main calendar area -->
+    <div class="cal-main">
+
+      <!-- Toolbar -->
+      <div class="cal-toolbar">
+        <div class="cal-toolbar-left">
+          <button class="btn-today" onclick="goToday()">Today</button>
+          <button class="btn-nav"   onclick="navPrev()">‹</button>
+          <button class="btn-nav"   onclick="navNext()">›</button>
+          <span class="cal-title" id="cal-title">April 2026</span>
+        </div>
+        <div class="view-switcher">
+          <button class="view-btn"        onclick="setView('week')">Week</button>
+          <button class="view-btn active" onclick="setView('month')">Month</button>
+          <button class="view-btn"        onclick="setView('agenda')">Agenda</button>
+        </div>
+      </div>
+
+      <!-- Month view -->
+      <div class="month-grid" id="month-view">
+        <div class="month-header-row">
+          <div class="month-day-header">SUN</div>
+          <div class="month-day-header">MON</div>
+          <div class="month-day-header">TUE</div>
+          <div class="month-day-header">WED</div>
+          <div class="month-day-header">THU</div>
+          <div class="month-day-header">FRI</div>
+          <div class="month-day-header">SAT</div>
+        </div>
+        <div class="month-body" id="month-body"></div>
+      </div>
+
+      <!-- Week view -->
+      <div class="week-grid" id="week-view">
+        <div class="week-header-row" id="week-header"></div>
+        <div class="week-body"       id="week-body"></div>
+      </div>
+
+      <!-- Agenda view -->
+      <div class="agenda-view" id="agenda-view"></div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <div class="cal-sidebar">
+
+      <!-- Mini calendar -->
+      <div class="mini-cal">
+        <div class="mini-cal-header">
+          <button class="mini-nav" onclick="miniPrev()">‹</button>
+          <span class="mini-cal-title" id="mini-title">April 2026</span>
+          <button class="mini-nav" onclick="miniNext()">›</button>
+        </div>
+        <div class="mini-cal-grid" id="mini-grid"></div>
+      </div>
+
+      <!-- Calendar list -->
+      <div class="cal-list-section">
+        <div class="cal-list-title">CALENDARS</div>
+        <div class="cal-list-item">
+          <div class="cal-dot" style="background:#0A3880"></div>
+          Study sessions
+        </div>
+        <div class="cal-list-item">
+          <div class="cal-dot" style="background:#2e7d32"></div>
+          Training sessions
+        </div>
+        <div class="cal-list-item">
+          <div class="cal-dot" style="background:#c62828"></div>
+          Exams
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Courses page -->
+<div class="page" id="page-courses">
+  <div class="courses-page">
+    <h2>My Courses</h2>
+    <div class="courses-layout">
+
+      <!-- Add course form -->
+      <div class="add-course-card">
+        <h3>Add a Course</h3>
+
+        <label class="field-label">DEPARTMENT</label>
+        <select id="dept-select" onchange="filterCourses()">
+          <option value="">Select department...</option>
+        </select>
+
+        <label class="field-label">COURSE</label>
+        <select id="course-select">
+          <option value="">Select course...</option>
+        </select>
+
+        <p class="add-course-error" id="add-error"></p>
+
+        <button class="btn-add" id="btn-add" onclick="addCourse()">
+          Add Course
+        </button>
+        <p class="generating-msg" id="gen-msg">
+          Generating topics with AI...
+        </p>
+
+        <div class="divider">or upload syllabus PDF</div>
+
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="syllabus-file" accept=".pdf" onchange="uploadSyllabus(this)">
+          <div class="upload-icon">📄</div>
+          <div class="upload-title">Upload Syllabus PDF</div>
+          <div class="upload-subtitle">
+            Drag and drop or click to browse<br>
+            AI extracts all dates and topics automatically
+          </div>
+        </div>
+        <div class="upload-status" id="upload-status"></div>
+
+      </div>
+
+      <!-- Courses list -->
+      <div id="courses-list">
+        <div class="empty-courses">
+          No courses added yet.
+        </div>
+      </div>
+
+      <!-- Deadlines list -->
+      <div class="deadlines-section">
+        <h3>All Deadlines &amp; Exams</h3>
+        <div id="deadlines-list">
+          <div class="no-deadlines">
+            No deadlines yet. Upload a syllabus or add a course with an exam date.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Tutor page -->
+<div class="page" id="page-tutor">
+  <div class="tutor-page">
+    <div class="tutor-sidebar">
+      <div class="tutor-brand">
+        <div class="tutor-logo">📚</div>
+        <div>
+          <div class="tutor-brand-name">StudySync Tutor</div>
+          <div class="tutor-brand-sub">Your personal study assistant</div>
+        </div>
+      </div>
+
+      <div class="tutor-suggestions">
+        <div class="tutor-section-title">TRY ASKING</div>
+        <button class="tutor-suggest" onclick="tutorQuick('Explain Gradient Descent step by step')">
+          Explain Gradient Descent
+        </button>
+        <button class="tutor-suggest" onclick="tutorQuick('Give me 5 practice questions on Marketing')">
+          Practice questions
+        </button>
+        <button class="tutor-suggest" onclick="tutorQuick('Summarize the key concepts of Linear Algebra')">
+          Summarize key concepts
+        </button>
+        <button class="tutor-suggest" onclick="tutorQuick('Help me prepare for my upcoming exam')">
+          Exam preparation
+        </button>
+        <button class="tutor-suggest" onclick="tutorQuick('Explain this concept with a real-world example')">
+          Real-world examples
+        </button>
+        <button class="tutor-suggest" onclick="tutorQuick('Quiz me on my course topics')">
+          Quiz me
+        </button>
+      </div>
+
+      <div class="tutor-info">
+        <div class="tutor-section-title">HOW IT WORKS</div>
+        <p>The tutor remembers your conversation. Ask a question, then follow up it keeps context across messages.</p>
+      </div>
+    </div>
+
+    <div class="tutor-main">
+      <div class="tutor-messages" id="tutor-messages">
+        <div class="tutor-welcome">
+          <div style="font-size:36px;margin-bottom:12px">📚</div>
+          <h3>What would you like to learn?</h3>
+          <p>Ask me about any topic from your courses. I'll explain concepts, generate practice questions, and help you prepare for exams.</p>
+        </div>
+      </div>
+      <div class="tutor-input-area">
+        <div class="tutor-input-row">
+          <input type="text" id="tutor-input"
+                 placeholder="Ask your tutor anything..."
+                 onkeydown="if(event.key==='Enter') sendTutorMessage()">
+          <button id="tutor-send" onclick="sendTutorMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating chat button -->
+<button class="fab" id="fab" style="display:none"
+        onclick="toggleChat()">💬</button>
+
+<!-- Chat drawer -->
+<div class="chat-drawer" id="chat-drawer">
+  <div class="chat-drawer-header">
+    <div>
+      <h3>StudySync</h3>
+      <p id="chat-subtitle">Ask me anything</p>
+    </div>
+    <button class="btn-close-chat" onclick="toggleChat()">×</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="quick-actions">
+    <button class="qa-btn" onclick="generatePlanDraft()">
+      Generate plan
+    </button>
+    <button class="qa-btn" onclick="sendQuick('What should I study today?')">
+      Study focus
+    </button>
+    <button class="qa-btn" onclick="sendQuick('Explain my next workout')">
+      Workout help
+    </button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input"
+           placeholder="Type a message..."
+           onkeydown="if(event.key==='Enter') sendMessage()">
+    <button id="chat-send" onclick="sendMessage()">↑</button>
+  </div>
+</div>
+
+<!-- Event detail popup -->
+<div class="event-popup" id="event-popup">
+  <button class="btn-close-popup" onclick="closePopup()">×</button>
+  <h4 id="popup-title">Event</h4>
+  <p  id="popup-meta">Details</p>
+  <div class="popup-actions">
+    <button class="btn-edit-event"   onclick="editEvent()">Edit</button>
+    <button class="btn-delete-event" onclick="deleteEvent()">Delete</button>
+  </div>
+</div>
+
+<script>
+  const API = 'http://127.0.0.1:8000';
+
+  // Draft plan state
+let currentDraft    = null;
+let currentCalendar = null;
+ 
+// ---------------------------------------------------------------------------
+// Processing overlay — narrates what the agent is doing
+// ---------------------------------------------------------------------------
+ 
+const PROCESSING_STEPS = [
+  { text: "Reading your courses and exam dates...",  delay: 0   },
+  { text: "Running constraint engine...",            delay: 600 },
+  { text: "Calculating your academic load...",       delay: 1200 },
+  { text: "Selecting training sessions...",          delay: 1800 },
+  { text: "Building study sessions per topic...",    delay: 2400 },
+  { text: "Arranging your weekly schedule...",       delay: 3000 },
+  { text: "Drafting plan ready for review...",       delay: 3600 },
+];
+ 
+function showProcessingOverlay() {
+  const overlay = document.getElementById('processing-overlay');
+  const steps   = document.getElementById('processing-steps');
+ 
+  steps.innerHTML = PROCESSING_STEPS.map((s, i) => `
+    <div class="processing-step" id="pstep-${i}">
+      <div class="step-icon">→</div>
+      <div class="step-text">${s.text}</div>
+    </div>
+  `).join('');
+ 
+  overlay.classList.add('active');
+ 
+  // Animate steps appearing one by one
+  PROCESSING_STEPS.forEach((step, i) => {
+    setTimeout(() => {
+      const el = document.getElementById(`pstep-${i}`);
+      if (el) {
+        el.classList.add('visible');
+        // Mark previous step as done
+        if (i > 0) {
+          const prev = document.getElementById(`pstep-${i - 1}`);
+          if (prev) {
+            prev.classList.add('done');
+            prev.querySelector('.step-icon').textContent = '✓';
+          }
+        }
+      }
+    }, step.delay);
+  });
+}
+ 
+function hideProcessingOverlay() {
+  // Mark last step as done
+  const last = document.getElementById(
+    `pstep-${PROCESSING_STEPS.length - 1}`
+  );
+  if (last) {
+    last.classList.add('done');
+    last.querySelector('.step-icon').textContent = '✓';
+  }
+ 
+  setTimeout(() => {
+    document.getElementById('processing-overlay')
+      .classList.remove('active');
+  }, 400);
+}
+ 
+// ---------------------------------------------------------------------------
+// Generate plan draft — shows overlay then review modal
+// ---------------------------------------------------------------------------
+ 
+async function generatePlanDraft() {
+  if (!userId) return;
+ 
+  showProcessingOverlay();
+ 
+  try {
+    const res  = await fetch(`${API}/plan/draft`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ user_id: userId }),
+    });
+    const data = await res.json();
+ 
+    if (!res.ok) {
+      hideProcessingOverlay();
+      alert(data.detail || 'Could not generate plan.');
+      return;
+    }
+ 
+    currentDraft    = data.draft;
+    currentCalendar = data.calendar;
+ 
+    // Wait for last step animation then show modal
+    setTimeout(() => {
+      hideProcessingOverlay();
+      setTimeout(() => showPlanReviewModal(data), 500);
+    }, 3800);
+ 
+  } catch (e) {
+    hideProcessingOverlay();
+    alert('Cannot connect to server. Is the backend running?');
+  }
+}
+ 
+// ---------------------------------------------------------------------------
+// Show plan review modal
+// ---------------------------------------------------------------------------
+ 
+function showPlanReviewModal(data) {
+  const reasoning = data.reasoning;
+  const calendar  = data.calendar;
+ 
+  // Load badge
+  const badge    = document.getElementById('review-load-badge');
+  const badgeMap = {
+    normal:   ['Normal load',   'normal'],
+    moderate: ['Moderate load', 'moderate'],
+    high:     ['High load',     'high'],
+  };
+  const [label, cls] = badgeMap[reasoning.load_level] || ['Normal', 'normal'];
+  badge.textContent  = label;
+  badge.className    = `load-badge ${cls}`;
+ 
+  // Headline
+  document.getElementById('review-headline').textContent =
+    reasoning.headline;
+ 
+  // Observations
+  const obsContainer = document.getElementById('review-observations');
+  const obsIcons     = ['📚', '🏋️', '📅', '⚡', '🎯'];
+  obsContainer.innerHTML = reasoning.observations.map((obs, i) => `
+    <div class="observation-item">
+      <span class="obs-icon">${obsIcons[i % obsIcons.length]}</span>
+      <span class="obs-text">${obs}</span>
+    </div>
+  `).join('');
+ 
+  // Warnings
+  const warnContainer = document.getElementById('review-warnings');
+  warnContainer.innerHTML = (reasoning.warnings || []).map(w => `
+    <div class="warning-item">
+      <span class="obs-icon">⚠️</span>
+      <span class="warn-text">${w}</span>
+    </div>
+  `).join('');
+ 
+  // Summary
+  document.getElementById('review-summary').textContent =
+    reasoning.summary;
+ 
+  // Mini calendar preview
+  renderPreviewCalendar(calendar);
+ 
+  // Reset negotiate state
+  document.getElementById('negotiate-row').classList.remove('visible');
+  document.getElementById('negotiate-response').classList.remove('visible');
+  document.getElementById('negotiate-confirm-row').classList.remove('visible');
+  document.getElementById('negotiate-input').value = '';
+ 
+  // Show modal
+  document.getElementById('plan-review-overlay').classList.add('active');
+}
+ 
+// ---------------------------------------------------------------------------
+// Render mini calendar preview inside modal
+// ---------------------------------------------------------------------------
+ 
+function renderPreviewCalendar(calendar) {
+  const container = document.getElementById('preview-week');
+ 
+  container.innerHTML = calendar.map(day => {
+    const isToday  = day.is_today;
+    const isExam   = day.is_exam;
+    const dayClass = isExam   ? 'preview-day has-exam' :
+                     isToday  ? 'preview-day is-today' : 'preview-day';
+ 
+    const eventsHtml = day.events.length === 0
+      ? '<span class="preview-rest">Rest</span>'
+      : day.events.map(ev => `
+          <div class="preview-event ${ev.type}">
+            ${ev.title.length > 28
+              ? ev.title.substring(0, 28) + '...'
+              : ev.title}
+          </div>
+        `).join('');
+ 
+    return `
+      <div class="${dayClass}">
+        <div class="preview-day-label">
+          ${day.day.substring(0, 3).toUpperCase()}
+        </div>
+        <div class="preview-events">${eventsHtml}</div>
+      </div>
+    `;
+  }).join('');
+}
+ 
+// ---------------------------------------------------------------------------
+// Confirm plan — save to database
+// ---------------------------------------------------------------------------
+ 
+async function confirmPlan() {
+  if (!currentCalendar || !userId) return;
+ 
+  try {
+    const res = await fetch(`${API}/plan/confirm`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({
+        user_id:  userId,
+        calendar: currentCalendar,
+      }),
+    });
+ 
+    if (res.ok) {
+      document.getElementById('plan-review-overlay')
+        .classList.remove('active');
+ 
+      // Update calendar with new events
+      calEvents = [];
+      for (const day of currentCalendar) {
+        for (const ev of day.events) {
+          calEvents.push({
+            date:     new Date(day.iso_date + 'T12:00:00'),
+            type:     ev.type,
+            title:    ev.title,
+            duration: ev.duration,
+            editable: ev.editable,
+          });
+        }
+      }
+ 
+      renderCalendar();
+      renderMiniCal();
+ 
+      // Show plan tab
+      showPage('calendar');
+ 
+      // Add success message to chat
+      addBubble('assistant',
+        'Your plan has been applied to the calendar. ' +
+        'Ask me to explain any workout or study topic!'
+      );
+    }
+  } catch (e) {
+    console.error('Confirm failed:', e);
+  }
+}
+ 
+// ---------------------------------------------------------------------------
+// Negotiate — student wants to adjust
+// ---------------------------------------------------------------------------
+ 
+function showNegotiateInput() {
+  document.getElementById('negotiate-row').classList.add('visible');
+  document.getElementById('negotiate-input').focus();
+  document.getElementById('btn-negotiate').style.display = 'none';
+}
+ 
+async function submitNegotiation() {
+  const input   = document.getElementById('negotiate-input');
+  const message = input.value.trim();
+  if (!message) return;
+ 
+  const responseEl = document.getElementById('negotiate-response');
+  responseEl.textContent = 'Thinking...';
+  responseEl.classList.add('visible');
+ 
+  try {
+    const res  = await fetch(`${API}/plan/negotiate`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({
+        user_id: userId,
+        message: message,
+        draft:   currentDraft,
+      }),
+    });
+    const data = await res.json();
+ 
+    responseEl.textContent = data.agent_response;
+ 
+    // Show confirm buttons
+    document.getElementById('negotiate-confirm-row')
+      .classList.add('visible');
+ 
+    // Hide negotiate input
+    document.getElementById('negotiate-row')
+      .classList.remove('visible');
+ 
+    input.value = '';
+ 
+  } catch (e) {
+    responseEl.textContent =
+      'Could not reach the assistant. Please try again.';
+  }
+}
+ 
+function applyNegotiatedChange() {
+  // For now apply original plan — LLM described the change
+  // Full implementation would re-run draft with modifications
+  confirmPlan();
+}
+ 
+function keepOriginalPlan() {
+  document.getElementById('negotiate-response')
+    .classList.remove('visible');
+  document.getElementById('negotiate-confirm-row')
+    .classList.remove('visible');
+  document.getElementById('negotiate-row')
+    .classList.remove('visible');
+  document.getElementById('btn-negotiate').style.display = 'block';
+}
+
+  // State
+  let userId      = null;
+  let userName    = '';
+  let userSport   = '';
+  let catalogData = {};
+  let userCourses = [];
+  let calEvents   = [];  // {date, type, title, duration, editable}
+
+  let currentView   = 'month';
+  let currentDate   = new Date();
+  let miniDate      = new Date();
+  let bubbleCounter = 0;
+  let activePopup   = null;
+  let bubbles       = 0;
+
+  // ---------------------------------------------------------------------------
+  // Page switching
+  // ---------------------------------------------------------------------------
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(
+      p => p.classList.remove('active')
+    );
+    document.getElementById(`page-${name}`).classList.add('active');
+
+    document.querySelectorAll('.topnav-tab').forEach(
+      t => t.classList.remove('active')
+    );
+    const idx = name === 'calendar' ? 0 : name === 'courses' ? 1 : 2;
+    document.querySelectorAll('.topnav-tab')[idx].classList.add('active');
+
+    if (name === 'calendar') {
+      loadCalendarEvents();
+    }
+    if (name === 'courses') {
+      loadCatalog();
+      loadUserCourses();
+      loadDeadlines();
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Auth — tab switching, password toggle, login, register
+  // ---------------------------------------------------------------------------
+
+  function showAuthTab(tab) {
+    document.getElementById('form-login').style.display =
+      tab === 'login' ? 'block' : 'none';
+    document.getElementById('form-register').style.display =
+      tab === 'register' ? 'block' : 'none';
+
+    document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+    document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+
+    // Clear errors
+    document.getElementById('login-error').textContent = '';
+    document.getElementById('setup-error').textContent = '';
+
+    // Update footer text
+    const footer = document.getElementById('auth-footer');
+    if (tab === 'login') {
+      footer.innerHTML =
+        'Don\'t have an account? <a href="#" onclick="showAuthTab(\'register\'); return false;">Register here</a>';
+    } else {
+      footer.innerHTML =
+        'Already have an account? <a href="#" onclick="showAuthTab(\'login\'); return false;">Sign in</a>';
+    }
+  }
+
+  function togglePw(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = 'Hide';
+    } else {
+      input.type = 'password';
+      btn.textContent = 'Show';
+    }
+  }
+
+  let selectedSport = '';
+
+  function selectSport(btn, sport) {
+    document.querySelectorAll('.sport-option').forEach(
+      b => b.classList.remove('selected')
+    );
+    btn.classList.add('selected');
+    selectedSport = sport;
+  }
+
+  async function confirmSport() {
+    if (!selectedSport) {
+      document.getElementById('sport-error').textContent =
+        'Please select your sport.';
+      return;
+    }
+
+    try {
+      await fetch(`${API}/users/${userId}/sport`, {
+        method:  'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ sport: selectedSport }),
+      });
+
+      userSport = selectedSport;
+      document.getElementById('page-sport').classList.remove('active');
+      document.getElementById('page-guide').classList.add('active');
+
+    } catch (e) {
+      document.getElementById('sport-error').textContent =
+        'Could not save sport. Is the backend running?';
+    }
+  }
+
+  function dismissGuide() {
+    document.getElementById('page-guide').classList.remove('active');
+    document.getElementById('page-calendar').classList.add('active');
+    document.getElementById('topnav').style.display = 'flex';
+    document.getElementById('fab').style.display = 'flex';
+
+    addBubble('assistant',
+      `Hi ${userName.split(' ')[0]}! Welcome to StudySync. ` +
+      `Add your courses in My Courses, then say ` +
+      '"generate my plan" in the chat.'
+    );
+
+    renderCalendar();
+    renderMiniCal();
+    loadCalendarEvents();
+  }
+
+  function enterApp(user) {
+    userId    = user.user_id;
+    userName  = user.name;
+    userSport = user.sport;
+
+    document.getElementById('nav-avatar').textContent =
+      user.name[0].toUpperCase();
+    document.getElementById('nav-name').textContent =
+      user.name.split(' ')[0];
+    document.getElementById('chat-subtitle').textContent =
+      `Hi ${user.name.split(' ')[0]}!`;
+
+    document.getElementById('page-auth').classList.remove('active');
+
+    // If user has no sport yet, show sport selection
+    if (!user.sport) {
+      document.getElementById('page-sport').classList.add('active');
+    } else {
+      document.getElementById('topnav').style.display = 'flex';
+      document.getElementById('fab').style.display = 'flex';
+      document.getElementById('page-calendar').classList.add('active');
+
+      addBubble('assistant',
+        `Welcome back ${user.name.split(' ')[0]}! ` +
+        `Your courses and plans are ready.`
+      );
+
+      renderCalendar();
+      renderMiniCal();
+      loadCalendarEvents();
+    }
+  }
+
+  async function loginUser() {
+    const email    = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+
+    if (!email || !password) {
+      document.getElementById('login-error').textContent =
+        'Please enter your email and password.';
+      return;
+    }
+
+    try {
+      const res  = await fetch(`${API}/login`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        document.getElementById('login-error').textContent =
+          data.detail || 'Invalid email or password.';
+        return;
+      }
+
+      enterApp(data.user);
+
+    } catch (e) {
+      document.getElementById('login-error').textContent =
+        'Cannot connect to server. Is the backend running?';
+    }
+  }
+
+  async function createUser() {
+    const name     = document.getElementById('s-name').value.trim();
+    const email    = document.getElementById('s-email').value.trim();
+    const password = document.getElementById('s-password').value;
+    const password2= document.getElementById('s-password2').value;
+
+    if (!name || !email || !password) {
+      document.getElementById('setup-error').textContent =
+        'Please fill in all fields.';
+      return;
+    }
+    if (!email.endsWith('@aui.ma')) {
+      document.getElementById('setup-error').textContent =
+        'Only @aui.ma emails are accepted.';
+      return;
+    }
+    if (password.length < 6) {
+      document.getElementById('setup-error').textContent =
+        'Password must be at least 6 characters.';
+      return;
+    }
+    if (password !== password2) {
+      document.getElementById('setup-error').textContent =
+        'Passwords do not match.';
+      return;
+    }
+
+    try {
+      const res  = await fetch(`${API}/users`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ name, email, password }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        document.getElementById('setup-error').textContent =
+          data.detail || 'Something went wrong.';
+        return;
+      }
+
+      enterApp(data.user);
+
+    } catch (e) {
+      document.getElementById('setup-error').textContent =
+        'Cannot connect to server. Is the backend running?';
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Load calendar events from backend
+  // ---------------------------------------------------------------------------
+
+  async function loadCalendarEvents() {
+    if (!userId) return;
+    try {
+      const res  = await fetch(`${API}/plan/${userId}`);
+      const data = await res.json();
+
+      calEvents = [];
+
+      if (data.calendar) {
+        for (const day of data.calendar) {
+          for (const ev of day.events) {
+            calEvents.push({
+              date:     new Date(day.iso_date + 'T12:00:00'),
+              type:     ev.type,
+              title:    ev.title,
+              duration: ev.duration,
+              editable: ev.editable,
+            });
+          }
+        }
+      }
+
+      renderCalendar();
+      renderMiniCal();
+    } catch (e) {
+      console.log('No plan yet or backend error.');
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Calendar rendering
+  // ---------------------------------------------------------------------------
+
+  function getEventsForDate(d) {
+    return calEvents.filter(ev =>
+      ev.date.getFullYear() === d.getFullYear() &&
+      ev.date.getMonth()    === d.getMonth()    &&
+      ev.date.getDate()     === d.getDate()
+    );
+  }
+
+  function renderCalendar() {
+    updateTitle();
+    if (currentView === 'month')  renderMonth();
+    if (currentView === 'week')   renderWeek();
+    if (currentView === 'agenda') renderAgenda();
+  }
+
+  function updateTitle() {
+    const months = [
+      'January','February','March','April','May','June',
+      'July','August','September','October','November','December'
+    ];
+    const days = [
+      'Sunday','Monday','Tuesday','Wednesday',
+      'Thursday','Friday','Saturday'
+    ];
+
+    if (currentView === 'month') {
+      document.getElementById('cal-title').textContent =
+        `${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+    } else if (currentView === 'week') {
+      const weekStart = getWeekStart(currentDate);
+      const weekEnd   = new Date(weekStart);
+      weekEnd.setDate(weekEnd.getDate() + 6);
+      document.getElementById('cal-title').textContent =
+        `${months[weekStart.getMonth()]} ${weekStart.getDate()} – ` +
+        `${months[weekEnd.getMonth()]} ${weekEnd.getDate()}, ` +
+        `${weekStart.getFullYear()}`;
+    } else {
+      document.getElementById('cal-title').textContent =
+        `${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+    }
+  }
+
+  // Month rendering
+  function renderMonth() {
+    const today   = new Date();
+    const year    = currentDate.getFullYear();
+    const month   = currentDate.getMonth();
+    const first   = new Date(year, month, 1);
+    const last    = new Date(year, month + 1, 0);
+    const startDay = first.getDay();
+
+    let html = '';
+
+    // Cells before month start
+    for (let i = 0; i < startDay; i++) {
+      const d = new Date(year, month, 1 - startDay + i);
+      html += `
+        <div class="month-cell other-month">
+          <span class="cell-date">${d.getDate()}</span>
+        </div>`;
+    }
+
+    // Month days
+    for (let d = 1; d <= last.getDate(); d++) {
+      const cellDate  = new Date(year, month, d);
+      const isToday   = (
+        cellDate.toDateString() === today.toDateString()
+      );
+      const events    = getEventsForDate(cellDate);
+
+      html += `
+        <div class="month-cell ${isToday ? 'today' : ''}">
+          <span class="cell-date">${d}</span>
+      `;
+
+      for (const ev of events) {
+        html += `
+          <div class="event-pill ${ev.type}"
+               onclick="showEventPopup(event, '${ev.title}',
+                        '${ev.duration}', ${ev.editable})">
+            ${ev.title}
+          </div>`;
+      }
+
+      html += '</div>';
+    }
+
+    // Fill remaining cells
+    const remaining = 7 - ((startDay + last.getDate()) % 7);
+    if (remaining < 7) {
+      for (let i = 1; i <= remaining; i++) {
+        html += `
+          <div class="month-cell other-month">
+            <span class="cell-date">${i}</span>
+          </div>`;
+      }
+    }
+
+    document.getElementById('month-body').innerHTML = html;
+  }
+
+  // Week rendering
+  function getWeekStart(d) {
+    const day  = d.getDay();
+    const diff = d.getDate() - day;
+    return new Date(d.getFullYear(), d.getMonth(), diff);
+  }
+
+  function renderWeek() {
+    const today     = new Date();
+    const weekStart = getWeekStart(currentDate);
+    const dayNames  = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const months    = [
+      'Jan','Feb','Mar','Apr','May','Jun',
+      'Jul','Aug','Sep','Oct','Nov','Dec'
+    ];
+
+    // Header
+    let headerHtml = '<div class="week-time-col"></div>';
+    for (let i = 0; i < 7; i++) {
+      const d       = new Date(weekStart);
+      d.setDate(d.getDate() + i);
+      const isToday = d.toDateString() === today.toDateString();
+      headerHtml += `
+        <div class="week-day-header ${isToday ? 'today' : ''}">
+          <div class="week-day-name">${dayNames[d.getDay()]}</div>
+          <div class="week-day-num">${d.getDate()}</div>
+        </div>`;
+    }
+    document.getElementById('week-header').innerHTML = headerHtml;
+
+    // Body — 24 hour slots
+    let bodyHtml = '';
+    for (let h = 0; h < 24; h++) {
+      const label = h === 0 ? '' :
+        h < 12 ? `${h}am` :
+        h === 12 ? '12pm' :
+        `${h - 12}pm`;
+
+      bodyHtml += `
+        <div class="week-time-label">${label}</div>`;
+
+      for (let i = 0; i < 7; i++) {
+        const d       = new Date(weekStart);
+        d.setDate(d.getDate() + i);
+        const isToday = d.toDateString() === today.toDateString();
+
+        // Place events at 9am slot for simplicity
+        let evHtml = '';
+        if (h === 9) {
+          const events = getEventsForDate(d);
+          for (const ev of events) {
+            evHtml += `
+              <div class="week-event ${ev.type}"
+                   onclick="showEventPopup(event, '${ev.title}',
+                            '${ev.duration}', ${ev.editable})">
+                ${ev.title}
+              </div>`;
+          }
+        }
+
+        bodyHtml += `
+          <div class="week-cell ${isToday ? 'today-col' : ''}">
+            ${evHtml}
+          </div>`;
+      }
+    }
+    document.getElementById('week-body').innerHTML = bodyHtml;
+  }
+
+  // Agenda rendering
+  function renderAgenda() {
+    const today  = new Date();
+    const months = [
+      'January','February','March','April','May','June',
+      'July','August','September','October','November','December'
+    ];
+    const dayNames = [
+      'Sunday','Monday','Tuesday','Wednesday',
+      'Thursday','Friday','Saturday'
+    ];
+
+    // Show 30 days from today
+    let html = '';
+    let hasAny = false;
+
+    for (let i = 0; i < 30; i++) {
+      const d      = new Date(today);
+      d.setDate(d.getDate() + i);
+      const events = getEventsForDate(d);
+
+      if (events.length === 0) continue;
+      hasAny = true;
+
+      const isToday = i === 0;
+      const dateStr = `${dayNames[d.getDay()]}, ` +
+        `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+
+      html += `
+        <div class="agenda-group">
+          <div class="agenda-date-header
+               ${isToday ? 'today-header' : ''}">
+            ${dateStr}
+            ${isToday
+              ? '<span class="agenda-today-badge">Today</span>'
+              : ''}
+          </div>`;
+
+      for (const ev of events) {
+        html += `
+          <div class="agenda-event ${ev.type}"
+               onclick="showEventPopup(event, '${ev.title}',
+                        '${ev.duration}', ${ev.editable})">
+            <div class="agenda-dot"></div>
+            <div class="agenda-event-title">${ev.title}</div>
+            <div class="agenda-event-meta">${ev.duration}</div>
+          </div>`;
+      }
+
+      html += '</div>';
+    }
+
+    if (!hasAny) {
+      html = '<div style="color:#aaa;padding:24px;font-size:14px">' +
+             'No events in the next 30 days. ' +
+             'Add courses and generate your plan.</div>';
+    }
+
+    document.getElementById('agenda-view').innerHTML = html;
+  }
+
+  // Mini calendar rendering
+  function renderMiniCal() {
+    const today    = new Date();
+    const year     = miniDate.getFullYear();
+    const month    = miniDate.getMonth();
+    const first    = new Date(year, month, 1);
+    const last     = new Date(year, month + 1, 0);
+    const startDay = first.getDay();
+    const months   = [
+      'January','February','March','April','May','June',
+      'July','August','September','October','November','December'
+    ];
+
+    document.getElementById('mini-title').textContent =
+      `${months[month]} ${year}`;
+
+    const dayHeaders = ['S','M','T','W','T','F','S'];
+    let html = dayHeaders.map(d =>
+      `<div class="mini-day-header">${d}</div>`
+    ).join('');
+
+    // Before month
+    for (let i = 0; i < startDay; i++) {
+      const d = new Date(year, month, 1 - startDay + i);
+      html += `<div class="mini-day other">${d.getDate()}</div>`;
+    }
+
+    // Month days
+    for (let d = 1; d <= last.getDate(); d++) {
+      const cellDate  = new Date(year, month, d);
+      const isToday   = cellDate.toDateString() === today.toDateString();
+      const hasEvent  = getEventsForDate(cellDate).length > 0;
+
+      let cls = 'mini-day';
+      if (isToday)   cls += ' today';
+      if (hasEvent && !isToday) cls += ' has-event';
+
+      html += `
+        <div class="${cls}" onclick="miniSelectDay(${year},${month},${d})">
+          ${d}
+        </div>`;
+    }
+
+    document.getElementById('mini-grid').innerHTML = html;
+  }
+
+  function miniSelectDay(year, month, day) {
+    currentDate = new Date(year, month, day);
+    if (currentView === 'month') {
+      currentDate = new Date(year, month, 1);
+    }
+    renderCalendar();
+  }
+
+  // ---------------------------------------------------------------------------
+  // View switching + navigation
+  // ---------------------------------------------------------------------------
+
+  function setView(view) {
+    currentView = view;
+    document.querySelectorAll('.view-btn').forEach(
+      b => b.classList.remove('active')
+    );
+    const idx = { week: 0, month: 1, agenda: 2 }[view];
+    document.querySelectorAll('.view-btn')[idx].classList.add('active');
+
+    document.getElementById('month-view').style.display  =
+      view === 'month'  ? 'block' : 'none';
+    document.getElementById('week-view').style.display   =
+      view === 'week'   ? 'block' : 'none';
+    document.getElementById('agenda-view').style.display =
+      view === 'agenda' ? 'block' : 'none';
+
+    renderCalendar();
+  }
+
+  function goToday() {
+    currentDate = new Date();
+    miniDate    = new Date();
+    renderCalendar();
+    renderMiniCal();
+  }
+
+  function navPrev() {
+    if (currentView === 'month') {
+      currentDate = new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth() - 1, 1
+      );
+      miniDate = new Date(currentDate);
+    } else if (currentView === 'week') {
+      currentDate.setDate(currentDate.getDate() - 7);
+    } else {
+      currentDate = new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth() - 1, 1
+      );
+    }
+    renderCalendar();
+    renderMiniCal();
+  }
+
+  function navNext() {
+    if (currentView === 'month') {
+      currentDate = new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth() + 1, 1
+      );
+      miniDate = new Date(currentDate);
+    } else if (currentView === 'week') {
+      currentDate.setDate(currentDate.getDate() + 7);
+    } else {
+      currentDate = new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth() + 1, 1
+      );
+    }
+    renderCalendar();
+    renderMiniCal();
+  }
+
+  function miniPrev() {
+    miniDate = new Date(
+      miniDate.getFullYear(), miniDate.getMonth() - 1, 1
+    );
+    renderMiniCal();
+  }
+
+  function miniNext() {
+    miniDate = new Date(
+      miniDate.getFullYear(), miniDate.getMonth() + 1, 1
+    );
+    renderMiniCal();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Event popup
+  // ---------------------------------------------------------------------------
+
+  function showEventPopup(e, title, duration, editable) {
+    e.stopPropagation();
+    const popup = document.getElementById('event-popup');
+    document.getElementById('popup-title').textContent = title;
+    document.getElementById('popup-meta').textContent  = duration;
+
+    const actions = popup.querySelector('.popup-actions');
+    actions.style.display = editable ? 'flex' : 'none';
+
+    popup.style.display = 'block';
+    popup.style.left    = Math.min(e.pageX, window.innerWidth - 280) + 'px';
+    popup.style.top     = Math.min(e.pageY + 10, window.innerHeight - 160) + 'px';
+
+    activePopup = { title, duration };
+  }
+
+  function closePopup() {
+    document.getElementById('event-popup').style.display = 'none';
+    activePopup = null;
+  }
+
+  function editEvent() {
+    if (!activePopup) return;
+    const newTitle = prompt('Edit title:', activePopup.title);
+    if (newTitle) {
+      // Update locally
+      const ev = calEvents.find(e => e.title === activePopup.title);
+      if (ev) ev.title = newTitle;
+      renderCalendar();
+    }
+    closePopup();
+  }
+
+  function deleteEvent() {
+    if (!activePopup) return;
+    if (confirm(`Delete "${activePopup.title}"?`)) {
+      calEvents = calEvents.filter(
+        e => e.title !== activePopup.title
+      );
+      renderCalendar();
+      renderMiniCal();
+    }
+    closePopup();
+  }
+
+  // Close popup when clicking elsewhere
+  document.addEventListener('click', (e) => {
+    const popup = document.getElementById('event-popup');
+    if (popup.style.display === 'block' &&
+        !popup.contains(e.target)) {
+      closePopup();
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // Chat
+  // ---------------------------------------------------------------------------
+
+  function toggleChat() {
+    const drawer = document.getElementById('chat-drawer');
+    drawer.classList.toggle('open');
+    if (drawer.classList.contains('open')) {
+      document.getElementById('chat-input').focus();
+    }
+  }
+
+  function sendQuick(text) {
+    document.getElementById('chat-input').value = text;
+    sendMessage();
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const btn   = document.getElementById('chat-send');
+    const text  = input.value.trim();
+
+    if (!text || !userId) return;
+
+    // Detect tutor-like messages and redirect to tutor page
+    const tutorKeywords = [
+      'explain', 'what is', 'how does', 'tell me about',
+      'help me study', 'quiz me', 'practice questions',
+      'summarize', 'teach me', 'describe', 'example of',
+      'walk me through', 'break it down', 'help me understand',
+    ];
+    const lowerText = text.toLowerCase();
+    const isTutor = tutorKeywords.some(k => lowerText.includes(k));
+
+    if (isTutor) {
+      // Switch to tutor page and send there
+      toggleChat(); // close drawer
+      showPage('tutor');
+      document.getElementById('tutor-input').value = text;
+      input.value = '';
+      sendTutorMessage();
+      return;
+    }
+
+    addBubble('user', text);
+    input.value  = '';
+    btn.disabled = true;
+
+    const tid = addBubble('thinking', 'Thinking...');
+
+    try {
+      const res  = await fetch(`${API}/chat`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ user_id: userId, message: text }),
+      });
+      const data = await res.json();
+
+      removeBubble(tid);
+
+      if (data.is_plan) {
+        addPlanCard(data.summary || data.response);
+        // Reload calendar events
+        setTimeout(loadCalendarEvents, 500);
+      } else {
+        addBubble('assistant', data.response);
+      }
+
+    } catch (e) {
+      removeBubble(tid);
+      addBubble('assistant',
+        'Cannot reach the assistant. Is the backend running?');
+    }
+
+    btn.disabled = false;
+    document.getElementById('chat-input').focus();
+  }
+
+  function addBubble(role, text) {
+    const msgs = document.getElementById('chat-messages');
+    const id   = 'b' + (++bubbles);
+    const div  = document.createElement('div');
+    div.className  = `bubble ${role}`;
+    div.id         = id;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return id;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Tutor page functions
+  // ---------------------------------------------------------------------------
+
+  let tutorBubbleCount = 0;
+
+  function addTutorBubble(role, text) {
+    const msgs = document.getElementById('tutor-messages');
+    // Remove welcome message on first interaction
+    const welcome = msgs.querySelector('.tutor-welcome');
+    if (welcome) welcome.remove();
+
+    const id  = 'tb' + (++tutorBubbleCount);
+    const div = document.createElement('div');
+    div.className   = `tutor-bubble ${role}`;
+    div.id          = id;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return id;
+  }
+
+  function removeTutorBubble(id) {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  }
+
+  function tutorQuick(text) {
+    document.getElementById('tutor-input').value = text;
+    sendTutorMessage();
+  }
+
+  async function sendTutorMessage() {
+    const input = document.getElementById('tutor-input');
+    const btn   = document.getElementById('tutor-send');
+    const text  = input.value.trim();
+
+    if (!text || !userId) return;
+
+    addTutorBubble('user', text);
+    input.value  = '';
+    btn.disabled = true;
+
+    const tid = addTutorBubble('thinking', 'Thinking...');
+
+    try {
+      const res  = await fetch(`${API}/chat`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ user_id: userId, message: text }),
+      });
+      const data = await res.json();
+
+      removeTutorBubble(tid);
+      addTutorBubble('assistant', data.response);
+
+    } catch (e) {
+      removeTutorBubble(tid);
+      addTutorBubble('assistant',
+        'Cannot reach the assistant. Is the backend running?');
+    }
+
+    btn.disabled = false;
+    document.getElementById('tutor-input').focus();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Syllabus upload
+  // ---------------------------------------------------------------------------
+
+  async function uploadSyllabus(input) {
+    if (!input.files || input.files.length === 0) return;
+    const file      = input.files[0];
+    const statusEl  = document.getElementById('upload-status');
+    const uploadZone = document.getElementById('upload-zone');
+
+    if (!file.name.endsWith('.pdf')) {
+      statusEl.className   = 'upload-status error';
+      statusEl.textContent = 'Only PDF files are accepted.';
+      input.value = '';
+      return;
+    }
+
+    statusEl.className   = 'upload-status processing';
+    statusEl.textContent = 'AI is reading your syllabus and extracting dates and topics...';
+    uploadZone.style.pointerEvents = 'none';
+    uploadZone.style.opacity       = '0.6';
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      const res  = await fetch(`${API}/syllabus/upload/${userId}`, {
+        method: 'POST',
+        body:   formData,
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        statusEl.className   = 'upload-status error';
+        statusEl.innerHTML   =
+          `Error: ${data.detail || 'Processing failed'} ` +
+          `<button onclick="resetUpload()" style="margin-left:8px;padding:4px 12px;border:1px solid #c62828;border-radius:4px;background:white;color:#c62828;cursor:pointer;font-size:11px;font-weight:700">Try Again</button>`;
+        uploadZone.style.pointerEvents = 'auto';
+        uploadZone.style.opacity       = '1';
+        input.value = '';
+        return;
+      }
+
+      const deadlineCount = data.deadlines ? data.deadlines.length : 0;
+      const topicCount    = data.topics    ? data.topics.length    : 0;
+      statusEl.className   = 'upload-status success';
+      statusEl.textContent =
+        `Extracted ${deadlineCount} deadline(s) and ` +
+        `${topicCount} topic(s) from ${data.course_name}`;
+
+      await loadUserCourses();
+      await loadDeadlines();
+
+    } catch (e) {
+      statusEl.className   = 'upload-status error';
+      statusEl.innerHTML   =
+        'Cannot connect to server. Is the backend running? ' +
+        '<button onclick="resetUpload()" style="margin-left:8px;padding:4px 12px;border:1px solid #c62828;border-radius:4px;background:white;color:#c62828;cursor:pointer;font-size:11px;font-weight:700">Try Again</button>';
+    }
+
+    uploadZone.style.pointerEvents = 'auto';
+    uploadZone.style.opacity       = '1';
+    input.value = '';
+  }
+
+  function resetUpload() {
+    const statusEl   = document.getElementById('upload-status');
+    const uploadZone = document.getElementById('upload-zone');
+    const fileInput  = document.getElementById('syllabus-file');
+
+    statusEl.className   = 'upload-status';
+    statusEl.textContent = '';
+    uploadZone.style.pointerEvents = 'auto';
+    uploadZone.style.opacity       = '1';
+    fileInput.value = '';
+  }
+
+  async function loadDeadlines() {
+    if (!userId) return;
+    try {
+      const res  = await fetch(`${API}/deadlines/${userId}`);
+      const data = await res.json();
+      renderDeadlines(data.deadlines);
+    } catch (e) { console.error('Could not load deadlines:', e); }
+  }
+
+  function renderDeadlines(deadlines) {
+    const container = document.getElementById('deadlines-list');
+    if (!container) return;
+
+    if (!deadlines || deadlines.length === 0) {
+      container.innerHTML =
+        '<div class="no-deadlines">No deadlines yet. Upload a syllabus or add a course with an exam date.</div>';
+      return;
+    }
+
+    const today = new Date();
+    container.innerHTML = deadlines.map(d => {
+      const dateStr = d.deadline_date
+        ? new Date(d.deadline_date + 'T12:00:00')
+            .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        : 'No date';
+
+      let dateClass = '';
+      if (d.deadline_date) {
+        const dDate = new Date(d.deadline_date + 'T12:00:00');
+        const diff  = Math.ceil((dDate - today) / (1000 * 60 * 60 * 24));
+        if (diff < 0)       dateClass = 'overdue';
+        else if (diff <= 3) dateClass = 'soon';
+      }
+
+      const typeColor = ['exam','quiz','project','case','homework'].includes(d.type)
+        ? d.type : 'other';
+
+      return `
+        <div class="deadline-item">
+          <div class="deadline-type-dot ${typeColor}"></div>
+          <div>
+            <div class="deadline-title">${d.title}</div>
+            <div class="deadline-course">${d.course_name}</div>
+          </div>
+          <div class="deadline-date ${dateClass}">${dateStr}</div>
+          <button class="btn-delete-deadline"
+                  onclick="deleteDeadline(${d.deadline_id})" title="Remove">×</button>
+        </div>`;
+    }).join('');
+  }
+
+  async function deleteDeadline(deadlineId) {
+    await fetch(`${API}/deadlines/${deadlineId}`, { method: 'DELETE' });
+    await loadDeadlines();
+  }
+
+  function removeBubble(id) {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  }
+
+  function addPlanCard(summary) {
+    const msgs = document.getElementById('chat-messages');
+    const div  = document.createElement('div');
+    div.className = 'plan-ready-card';
+    div.innerHTML = `
+      <p>${summary}</p>
+      <button onclick="showPage('calendar');toggleChat()">
+        View Calendar
+      </button>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Courses tab
+  // ---------------------------------------------------------------------------
+
+  async function loadCatalog() {
+    try {
+      const res  = await fetch(`${API}/courses/catalog`);
+      const data = await res.json();
+      catalogData = data.departments;
+
+      const sel = document.getElementById('dept-select');
+      sel.innerHTML = '<option value="">Select department...</option>';
+      Object.keys(catalogData).sort().forEach(dept => {
+        const opt = document.createElement('option');
+        opt.value       = dept;
+        opt.textContent = dept;
+        sel.appendChild(opt);
+      });
+    } catch (e) { console.error('Catalog load failed', e); }
+  }
+
+  function filterCourses() {
+    const dept = document.getElementById('dept-select').value;
+    const sel  = document.getElementById('course-select');
+    sel.innerHTML = '<option value="">Select course...</option>';
+    if (!dept || !catalogData[dept]) return;
+    catalogData[dept].forEach(c => {
+      const opt = document.createElement('option');
+      opt.value       = JSON.stringify(c);
+      opt.textContent = `${c.code} — ${c.name}`;
+      sel.appendChild(opt);
+    });
+  }
+
+  async function addCourse() {
+    const val      = document.getElementById('course-select').value;
+    const errEl    = document.getElementById('add-error');
+    const genMsg   = document.getElementById('gen-msg');
+    const btn      = document.getElementById('btn-add');
+
+    errEl.textContent = '';
+
+    if (!val) {
+      errEl.textContent = 'Please select a course.';
+      return;
+    }
+
+    const course     = JSON.parse(val);
+    btn.disabled     = true;
+    genMsg.style.display = 'block';
+
+    try {
+      const res  = await fetch(`${API}/courses/add`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({
+          user_id:     userId,
+          course_code: course.code,
+          course_name: course.name,
+          exam_date:   null,
+        }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        errEl.textContent = data.detail || 'Could not add course.';
+        btn.disabled        = false;
+        genMsg.style.display = 'none';
+        return;
+      }
+
+      // Reset form
+      document.getElementById('dept-select').value   = '';
+      document.getElementById('course-select').value = '';
+      document.getElementById('course-select').innerHTML =
+        '<option value="">Select course...</option>';
+
+      await loadUserCourses();
+      await loadDeadlines();
+
+    } catch (e) {
+      errEl.textContent = 'Cannot connect to server.';
+    }
+
+    btn.disabled        = false;
+    genMsg.style.display = 'none';
+  }
+
+  async function loadUserCourses() {
+    if (!userId) return;
+    try {
+      const res  = await fetch(`${API}/courses/${userId}`);
+      const data = await res.json();
+      userCourses = data.courses;
+      renderCoursesList();
+    } catch (e) { console.error(e); }
+  }
+
+  function renderCoursesList() {
+    const container = document.getElementById('courses-list');
+
+    if (!userCourses || userCourses.length === 0) {
+      container.innerHTML =
+        '<div class="empty-courses">No courses added yet.</div>';
+      return;
+    }
+
+    container.innerHTML = userCourses.map(c => {
+      const dateStr = c.exam_date
+        ? new Date(c.exam_date + 'T12:00:00')
+            .toLocaleDateString('en-US', {
+              month: 'long', day: 'numeric', year: 'numeric'
+            })
+        : 'No exam date';
+
+      const chips = (c.topics || []).map((t, i) => `
+        <div class="topic-chip">
+          ${t}
+          <button onclick="removeTopic(${c.course_id},${i})">×</button>
+        </div>`
+      ).join('');
+
+      return `
+        <div class="course-card">
+          <div class="course-card-top">
+            <div>
+              <div class="course-card-name">${c.course_name}</div>
+              <div class="course-card-meta">Exam: ${dateStr}</div>
+            </div>
+            <button class="btn-remove"
+                    onclick="removeCourse(${c.course_id})">×</button>
+          </div>
+          <div class="topics-label">TOPICS</div>
+          <div class="topics-chips">
+            ${chips ||
+              '<span style="color:#aaa;font-size:11px">No topics yet</span>'}
+          </div>
+          <div class="add-topic-row">
+            <input type="text"
+                   id="tp-${c.course_id}"
+                   placeholder="Add a topic..."
+                   onkeydown="if(event.key==='Enter')
+                              addTopic(${c.course_id})">
+            <button onclick="addTopic(${c.course_id})">Add</button>
+          </div>
+
+          <div class="course-deadlines">
+            <div class="course-deadlines-title">DEADLINES</div>
+            <div id="cd-${c.course_id}"></div>
+            <div class="add-deadline-row" style="flex-wrap:wrap">
+              <select id="dl-type-${c.course_id}" onchange="toggleTopicPicker(${c.course_id})">
+                <option value="exam">Exam</option>
+                <option value="quiz">Quiz</option>
+                <option value="project">Project</option>
+                <option value="homework">Assignment</option>
+                <option value="case">Case Study</option>
+              </select>
+              <input type="text" id="dl-title-${c.course_id}"
+                     placeholder="Title (e.g. Midterm)">
+              <input type="date" id="dl-date-${c.course_id}">
+              <button onclick="addDeadline(${c.course_id})">Add</button>
+            </div>
+            <div id="dl-topics-${c.course_id}" class="deadline-topic-picker" style="display:block">
+              <div style="font-size:11px;font-weight:700;color:#002157;letter-spacing:0.5px;margin:8px 0 6px">
+                WHICH TOPICS DOES THIS COVER?
+              </div>
+              <div class="deadline-topic-checks">
+                ${(c.topics || []).map((t, i) => `
+                  <label class="topic-check-label">
+                    <input type="checkbox" value="${t}" 
+                           class="dl-topic-cb-${c.course_id}" checked>
+                    <span>${t}</span>
+                  </label>
+                `).join('') || '<span style="color:#aaa;font-size:11px">Add topics above first</span>'}
+              </div>
+              <div style="margin-top:4px">
+                <button onclick="toggleAllTopics(${c.course_id}, true)"
+                        style="background:none;border:none;color:#002157;font-size:11px;font-weight:700;cursor:pointer;padding:2px 6px">
+                  Select all</button>
+                <button onclick="toggleAllTopics(${c.course_id}, false)"
+                        style="background:none;border:none;color:#888;font-size:11px;font-weight:700;cursor:pointer;padding:2px 6px">
+                  Deselect all</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    // Load deadlines for each course
+    loadCourseDeadlines();
+  }
+
+  async function loadCourseDeadlines() {
+    if (!userId) return;
+    try {
+      const res  = await fetch(`${API}/deadlines/${userId}`);
+      const data = await res.json();
+
+      // Group deadlines by course_id
+      const byCourse = {};
+      for (const d of data.deadlines) {
+        if (!byCourse[d.course_id]) byCourse[d.course_id] = [];
+        byCourse[d.course_id].push(d);
+      }
+
+      // Render into each course card
+      for (const c of userCourses) {
+        const el = document.getElementById(`cd-${c.course_id}`);
+        if (!el) continue;
+        const items = byCourse[c.course_id] || [];
+
+        if (items.length === 0) {
+          el.innerHTML = '<span style="color:#aaa;font-size:11px">No deadlines yet</span>';
+        } else {
+          el.innerHTML = items.map(d => {
+            const dateStr = d.deadline_date
+              ? new Date(d.deadline_date + 'T12:00:00').toLocaleDateString('en-US', {
+                  month: 'short', day: 'numeric'
+                })
+              : 'No date';
+            return `
+              <div class="course-deadline-item">
+                <div class="deadline-type-dot ${d.type}"></div>
+                <span style="flex:1">${d.title}</span>
+                <span style="color:#888;font-size:11px">${dateStr}</span>
+                <button onclick="deleteDeadline(${d.deadline_id})"
+                        style="background:none;border:none;color:#ccc;cursor:pointer;font-size:14px"
+                        title="Remove">×</button>
+              </div>`;
+          }).join('');
+        }
+      }
+    } catch (e) { console.error('Could not load course deadlines:', e); }
+  }
+
+  function toggleTopicPicker(courseId) {
+    const type = document.getElementById(`dl-type-${courseId}`).value;
+    const picker = document.getElementById(`dl-topics-${courseId}`);
+    // Show topic picker for exams and quizzes, hide for others
+    if (type === 'exam' || type === 'quiz') {
+      picker.style.display = 'block';
+    } else {
+      picker.style.display = 'none';
+    }
+  }
+
+  function toggleAllTopics(courseId, checked) {
+    document.querySelectorAll(`.dl-topic-cb-${courseId}`)
+      .forEach(cb => cb.checked = checked);
+  }
+
+  async function addDeadline(courseId) {
+    const type  = document.getElementById(`dl-type-${courseId}`).value;
+    const title = document.getElementById(`dl-title-${courseId}`).value.trim();
+    const dateVal = document.getElementById(`dl-date-${courseId}`).value;
+
+    if (!title) return;
+
+    // Collect selected topics for exam/quiz
+    let selectedTopics = null;
+    if (type === 'exam' || type === 'quiz') {
+      const checked = document.querySelectorAll(
+        `.dl-topic-cb-${courseId}:checked`
+      );
+      if (checked.length > 0) {
+        selectedTopics = Array.from(checked)
+          .map(cb => cb.value).join(', ');
+      }
+    }
+
+    try {
+      await fetch(`${API}/deadlines/add`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({
+          user_id:       userId,
+          course_id:     courseId,
+          title:         title,
+          deadline_date: dateVal || null,
+          type:          type,
+          topics:        selectedTopics,
+        }),
+      });
+
+      // Clear inputs
+      document.getElementById(`dl-title-${courseId}`).value = '';
+      document.getElementById(`dl-date-${courseId}`).value  = '';
+
+      await loadCourseDeadlines();
+      await loadDeadlines();
+
+    } catch (e) { console.error('Could not add deadline:', e); }
+  }
+
+  async function deleteDeadline(deadlineId) {
+    await fetch(`${API}/deadlines/${deadlineId}`, { method: 'DELETE' });
+    await loadCourseDeadlines();
+    await loadDeadlines();
+  }
+
+  async function addTopic(courseId) {
+    const input = document.getElementById(`tp-${courseId}`);
+    const t     = input.value.trim();
+    if (!t) return;
+
+    const course = userCourses.find(c => c.course_id === courseId);
+    if (!course) return;
+
+    const updated = [...(course.topics || []), t].join(', ');
+    await fetch(`${API}/courses/${courseId}/topics`, {
+      method:  'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ topics: updated }),
+    });
+    input.value = '';
+    await loadUserCourses();
+  }
+
+  async function removeTopic(courseId, idx) {
+    const course = userCourses.find(c => c.course_id === courseId);
+    if (!course) return;
+    const updated = course.topics
+      .filter((_, i) => i !== idx).join(', ');
+    await fetch(`${API}/courses/${courseId}/topics`, {
+      method:  'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ topics: updated }),
+    });
+    await loadUserCourses();
+  }
+
+  async function removeCourse(courseId) {
+    if (!confirm('Remove this course?')) return;
+    await fetch(`${API}/courses/${courseId}`, { method: 'DELETE' });
+    await loadUserCourses();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Init
+  // ---------------------------------------------------------------------------
+
+  // Initialize view visibility
+  setView('month');
+</script>
+</body>
+</html> 

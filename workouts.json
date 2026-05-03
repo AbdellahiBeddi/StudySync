@@ -1,0 +1,1168 @@
+[
+  {
+    "id": "bball_skill_001",
+    "sport": "basketball",
+    "name": "Weak hand dribbling drill",
+    "type": "skill",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "dribbling",
+      "ball control",
+      "technical"
+    ],
+    "description": "Basic dribbling patterns focusing on weak hand control and direction changes at slow pace."
+  },
+  {
+    "id": "bball_skill_002",
+    "sport": "basketball",
+    "name": "Shooting form practice",
+    "type": "skill",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "shooting",
+      "form",
+      "technical"
+    ],
+    "description": "Stationary shooting repetitions from close range focusing on release form and follow-through."
+  },
+  {
+    "id": "bball_skill_003",
+    "sport": "basketball",
+    "name": "Pick and roll reads",
+    "type": "skill",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 45,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "decision making",
+      "offense",
+      "technical"
+    ],
+    "description": "Walkthroughs and live reps on reading pick and roll coverage with correct decision making."
+  },
+  {
+    "id": "bball_skill_004",
+    "sport": "basketball",
+    "name": "Defensive footwork ladder",
+    "type": "skill",
+    "intensity": "medium",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "defense",
+      "footwork",
+      "agility"
+    ],
+    "description": "Lateral shuffle and drop step patterns using an agility ladder to build defensive stance habits."
+  },
+  {
+    "id": "bball_skill_005",
+    "sport": "basketball",
+    "name": "Advanced ball handling combos",
+    "type": "skill",
+    "intensity": "medium",
+    "fitness_levels": [
+      "advanced"
+    ],
+    "duration_min": 45,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "dribbling",
+      "crossover",
+      "technical"
+    ],
+    "description": "High speed combo dribble sequences including crossover, between legs, and behind back patterns."
+  },
+  {
+    "id": "bball_cond_001",
+    "sport": "basketball",
+    "name": "Court suicide sprints",
+    "type": "conditioning",
+    "intensity": "high",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "sprinting",
+      "endurance",
+      "speed"
+    ],
+    "description": "Repeated baseline to free throw, half court, and full court sprints with short rest intervals."
+  },
+  {
+    "id": "bball_cond_002",
+    "sport": "basketball",
+    "name": "Interval jump rope",
+    "type": "conditioning",
+    "intensity": "medium",
+    "fitness_levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "cardio",
+      "endurance",
+      "coordination"
+    ],
+    "description": "30 seconds on 15 seconds off jump rope intervals to build cardiovascular base and foot coordination."
+  },
+  {
+    "id": "bball_cond_003",
+    "sport": "basketball",
+    "name": "Full court press break conditioning",
+    "type": "conditioning",
+    "intensity": "high",
+    "fitness_levels": [
+      "advanced"
+    ],
+    "duration_min": 45,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "endurance",
+      "speed",
+      "team"
+    ],
+    "description": "High intensity simulated press break sequences run repeatedly to build game-speed endurance."
+  },
+  {
+    "id": "bball_cond_004",
+    "sport": "basketball",
+    "name": "Light jog and dynamic warmup",
+    "type": "conditioning",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "warmup",
+      "cardio",
+      "low impact"
+    ],
+    "description": "10 minute easy jog followed by dynamic movements including high knees, butt kicks, and leg swings."
+  },
+  {
+    "id": "bball_rec_001",
+    "sport": "basketball",
+    "name": "Lower body stretch routine",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "recovery",
+      "flexibility",
+      "mobility"
+    ],
+    "description": "Static stretches targeting hip flexors, quads, hamstrings, and calves for post-session recovery."
+  },
+  {
+    "id": "bball_rec_002",
+    "sport": "basketball",
+    "name": "Ankle and knee mobility work",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 15,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "mobility",
+      "injury prevention",
+      "recovery"
+    ],
+    "description": "Targeted mobility circles and resistance band work for ankle stability and knee tracking."
+  },
+  {
+    "id": "bball_rec_003",
+    "sport": "basketball",
+    "name": "Active recovery walk",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "recovery",
+      "low impact",
+      "active rest"
+    ],
+    "description": "Easy 30 minute walk to promote blood flow and muscle recovery without adding training stress."
+  },
+  {
+    "id": "bball_str_001",
+    "sport": "basketball",
+    "name": "Lower body strength circuit",
+    "type": "strength",
+    "intensity": "high",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 45,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "strength",
+      "legs",
+      "power"
+    ],
+    "description": "Squats, lunges, and box jumps in a circuit format targeting basketball-specific lower body power."
+  },
+  {
+    "id": "bball_str_002",
+    "sport": "basketball",
+    "name": "Core stability session",
+    "type": "strength",
+    "intensity": "medium",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 25,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "core",
+      "stability",
+      "strength"
+    ],
+    "description": "Plank variations, dead bugs, and pallof press to build rotational stability for basketball movements."
+  },
+  {
+    "id": "bball_str_003",
+    "sport": "basketball",
+    "name": "Upper body push and pull",
+    "type": "strength",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 35,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "strength",
+      "upper body",
+      "pushing"
+    ],
+    "description": "Push-ups, dumbbell rows, and shoulder press to build upper body strength for physical play."
+  },
+  {
+    "id": "bball_tac_001",
+    "sport": "basketball",
+    "name": "Half court offense walkthrough",
+    "type": "tactical",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 40,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "offense",
+      "spacing",
+      "tactical"
+    ],
+    "description": "Slow walkthrough of half court offensive sets focusing on spacing, timing, and player reads."
+  },
+  {
+    "id": "bball_tac_002",
+    "sport": "basketball",
+    "name": "Zone defense breakdown",
+    "type": "tactical",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 45,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "defense",
+      "zone",
+      "tactical"
+    ],
+    "description": "Film study combined with on-court walkthroughs of zone defense rotations and help side positioning."
+  },
+  {
+    "id": "bball_tac_003",
+    "sport": "basketball",
+    "name": "Transition offense and defense",
+    "type": "tactical",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 40,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "transition",
+      "fast break",
+      "tactical"
+    ],
+    "description": "Structured drills on converting defense to offense quickly and organizing transition defense."
+  },
+  {
+    "id": "foot_skill_001",
+    "sport": "football",
+    "name": "Passing accuracy cones",
+    "type": "skill",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "passing",
+      "accuracy",
+      "technical"
+    ],
+    "description": "Short passing patterns between cones at low pace focusing on weight of pass and first touch."
+  },
+  {
+    "id": "foot_skill_002",
+    "sport": "football",
+    "name": "First touch and control",
+    "type": "skill",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 25,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "first touch",
+      "control",
+      "technical"
+    ],
+    "description": "Wall passing and partner work focusing on cushioning the ball and setting up next touch."
+  },
+  {
+    "id": "foot_skill_003",
+    "sport": "football",
+    "name": "Dribbling and 1v1 moves",
+    "type": "skill",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 35,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "dribbling",
+      "1v1",
+      "technical"
+    ],
+    "description": "Cone dribbling sequences followed by live 1v1 situations practicing step overs and cuts."
+  },
+  {
+    "id": "foot_skill_004",
+    "sport": "football",
+    "name": "Shooting technique",
+    "type": "skill",
+    "intensity": "medium",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "shooting",
+      "finishing",
+      "technical"
+    ],
+    "description": "Stationary and moving shooting repetitions targeting placement and technique over power."
+  },
+  {
+    "id": "foot_skill_005",
+    "sport": "football",
+    "name": "Set piece delivery",
+    "type": "skill",
+    "intensity": "low",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "set pieces",
+      "crossing",
+      "technical"
+    ],
+    "description": "Repetitions of corner kicks and free kick deliveries focusing on trajectory and placement."
+  },
+  {
+    "id": "foot_cond_001",
+    "sport": "football",
+    "name": "Interval running 5km",
+    "type": "conditioning",
+    "intensity": "high",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 40,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "endurance",
+      "running",
+      "cardio"
+    ],
+    "description": "5km run with alternating 2 minute fast and 1 minute recovery pace intervals."
+  },
+  {
+    "id": "foot_cond_002",
+    "sport": "football",
+    "name": "Agility ladder circuits",
+    "type": "conditioning",
+    "intensity": "medium",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 25,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "agility",
+      "footwork",
+      "coordination"
+    ],
+    "description": "Ladder patterns at increasing speed targeting coordination and fast foot movement."
+  },
+  {
+    "id": "foot_cond_003",
+    "sport": "football",
+    "name": "High intensity small sided game",
+    "type": "conditioning",
+    "intensity": "high",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 45,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "game intensity",
+      "cardio",
+      "team"
+    ],
+    "description": "3v3 or 4v4 on small pitch with short rest intervals simulating high intensity match demands."
+  },
+  {
+    "id": "foot_cond_004",
+    "sport": "football",
+    "name": "Easy jog and mobility warmup",
+    "type": "conditioning",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "warmup",
+      "low impact",
+      "cardio"
+    ],
+    "description": "15 minute easy jog at conversational pace followed by dynamic leg swings and hip circles."
+  },
+  {
+    "id": "foot_rec_001",
+    "sport": "football",
+    "name": "Full body stretch routine",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "recovery",
+      "flexibility",
+      "cooldown"
+    ],
+    "description": "Head to toe static stretch sequence targeting all major muscle groups used in football."
+  },
+  {
+    "id": "foot_rec_002",
+    "sport": "football",
+    "name": "Foam rolling session",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "recovery",
+      "myofascial",
+      "mobility"
+    ],
+    "description": "Foam rolling of quads, IT band, calves, and thoracic spine for muscle tension release."
+  },
+  {
+    "id": "foot_rec_003",
+    "sport": "football",
+    "name": "Cold water recovery walk",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "recovery",
+      "active rest",
+      "low impact"
+    ],
+    "description": "Slow 30 minute walk to flush lactate and promote active recovery without adding load."
+  },
+  {
+    "id": "foot_str_001",
+    "sport": "football",
+    "name": "Explosive leg power circuit",
+    "type": "strength",
+    "intensity": "high",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 40,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "power",
+      "legs",
+      "explosive"
+    ],
+    "description": "Box jumps, broad jumps, and Bulgarian split squats for football-specific explosive leg power."
+  },
+  {
+    "id": "foot_str_002",
+    "sport": "football",
+    "name": "Core and glute activation",
+    "type": "strength",
+    "intensity": "medium",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 25,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "core",
+      "glutes",
+      "stability"
+    ],
+    "description": "Glute bridges, bird dogs, and Copenhagen planks targeting hip stability and core strength."
+  },
+  {
+    "id": "foot_str_003",
+    "sport": "football",
+    "name": "Upper body and trunk strength",
+    "type": "strength",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 35,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "strength",
+      "upper body",
+      "trunk"
+    ],
+    "description": "Push press, cable rows, and rotational medicine ball work for physical duels and balance."
+  },
+  {
+    "id": "foot_tac_001",
+    "sport": "football",
+    "name": "Pressing triggers walkthrough",
+    "type": "tactical",
+    "intensity": "low",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 35,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "pressing",
+      "defense",
+      "tactical"
+    ],
+    "description": "Slow walkthrough identifying pressing triggers and team shape when winning the ball high."
+  },
+  {
+    "id": "foot_tac_002",
+    "sport": "football",
+    "name": "Positional rondo",
+    "type": "tactical",
+    "intensity": "medium",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "possession",
+      "positioning",
+      "tactical"
+    ],
+    "description": "Keep ball rondo 5v2 emphasizing positional awareness, support angles, and quick decision making."
+  },
+  {
+    "id": "foot_tac_003",
+    "sport": "football",
+    "name": "Build-up play patterns",
+    "type": "tactical",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 40,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "build-up",
+      "passing",
+      "tactical"
+    ],
+    "description": "Structured patterns from goalkeeper through defensive and midfield lines under light opposition."
+  },
+  {
+    "id": "ten_skill_001",
+    "sport": "tennis",
+    "name": "Forehand consistency rally",
+    "type": "skill",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "forehand",
+      "consistency",
+      "technical"
+    ],
+    "description": "Cross court forehand rally with a partner or ball machine focusing on consistency over speed."
+  },
+  {
+    "id": "ten_skill_002",
+    "sport": "tennis",
+    "name": "Serve practice routine",
+    "type": "skill",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "serve",
+      "technique",
+      "technical"
+    ],
+    "description": "Flat and slice serve repetitions from both sides targeting placement and consistent toss."
+  },
+  {
+    "id": "ten_skill_003",
+    "sport": "tennis",
+    "name": "Backhand slice and drive",
+    "type": "skill",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 35,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "backhand",
+      "slice",
+      "technical"
+    ],
+    "description": "Alternating slice and drive backhand repetitions from baseline to build two-sided backhand reliability."
+  },
+  {
+    "id": "ten_skill_004",
+    "sport": "tennis",
+    "name": "Net approach and volley",
+    "type": "skill",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 35,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "volley",
+      "net play",
+      "technical"
+    ],
+    "description": "Approach shot patterns followed by first and second volley sequences to build net game confidence."
+  },
+  {
+    "id": "ten_skill_005",
+    "sport": "tennis",
+    "name": "Return of serve patterns",
+    "type": "skill",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "return",
+      "reading serve",
+      "technical"
+    ],
+    "description": "Live and machine-fed serve returns with focus on reading direction early and positioning."
+  },
+  {
+    "id": "ten_cond_001",
+    "sport": "tennis",
+    "name": "Court sprint intervals",
+    "type": "conditioning",
+    "intensity": "high",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "sprinting",
+      "agility",
+      "endurance"
+    ],
+    "description": "Side to side and baseline to net sprint intervals mimicking point pattern distances."
+  },
+  {
+    "id": "ten_cond_002",
+    "sport": "tennis",
+    "name": "Footwork and split step drill",
+    "type": "conditioning",
+    "intensity": "medium",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 25,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "footwork",
+      "split step",
+      "agility"
+    ],
+    "description": "Cone patterns with split step timing cues to build reactive court movement and positioning."
+  },
+  {
+    "id": "ten_cond_003",
+    "sport": "tennis",
+    "name": "Endurance baseline rally",
+    "type": "conditioning",
+    "intensity": "high",
+    "fitness_levels": [
+      "advanced"
+    ],
+    "duration_min": 45,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "endurance",
+      "rally",
+      "stamina"
+    ],
+    "description": "Extended cross court rally sequences sustaining high output for 20 plus shot rallies continuously."
+  },
+  {
+    "id": "ten_cond_004",
+    "sport": "tennis",
+    "name": "Easy jog and shoulder warmup",
+    "type": "conditioning",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 5,
+    "tags": [
+      "warmup",
+      "shoulder",
+      "low impact"
+    ],
+    "description": "Light jog followed by shoulder circles, arm swings, and wrist mobility for tennis-specific warmup."
+  },
+  {
+    "id": "ten_rec_001",
+    "sport": "tennis",
+    "name": "Shoulder and arm stretch",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "recovery",
+      "shoulder",
+      "flexibility"
+    ],
+    "description": "Static stretches for rotator cuff, triceps, wrist flexors, and forearm to prevent tennis elbow."
+  },
+  {
+    "id": "ten_rec_002",
+    "sport": "tennis",
+    "name": "Hip and leg recovery stretch",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "recovery",
+      "hips",
+      "legs"
+    ],
+    "description": "Hip flexor, quad, and calf stretches targeting the lower body demands of court movement."
+  },
+  {
+    "id": "ten_rec_003",
+    "sport": "tennis",
+    "name": "Breathing and relaxation session",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 15,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "recovery",
+      "breathing",
+      "mental reset"
+    ],
+    "description": "Diaphragmatic breathing and progressive muscle relaxation to reduce tension and mental fatigue."
+  },
+  {
+    "id": "ten_str_001",
+    "sport": "tennis",
+    "name": "Rotational power training",
+    "type": "strength",
+    "intensity": "high",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 40,
+    "sessions_per_week_min": 2,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "rotation",
+      "power",
+      "strength"
+    ],
+    "description": "Medicine ball rotational throws and cable wood chops targeting tennis-specific rotational power."
+  },
+  {
+    "id": "ten_str_002",
+    "sport": "tennis",
+    "name": "Wrist and forearm strength",
+    "type": "strength",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 4,
+    "tags": [
+      "wrist",
+      "forearm",
+      "injury prevention"
+    ],
+    "description": "Wrist curls, reverse curls, and rice bucket work for forearm strength and injury prevention."
+  },
+  {
+    "id": "ten_str_003",
+    "sport": "tennis",
+    "name": "Single leg stability circuit",
+    "type": "strength",
+    "intensity": "medium",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "stability",
+      "balance",
+      "legs"
+    ],
+    "description": "Single leg deadlifts, lateral band walks, and balance board work for court stability."
+  },
+  {
+    "id": "ten_tac_001",
+    "sport": "tennis",
+    "name": "Pattern play deuce side",
+    "type": "tactical",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 40,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "patterns",
+      "deuce",
+      "tactical"
+    ],
+    "description": "Structured point construction from deuce side serve with predetermined rally patterns and responses."
+  },
+  {
+    "id": "ten_tac_002",
+    "sport": "tennis",
+    "name": "Ad side serve plus one",
+    "type": "tactical",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 35,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "serve",
+      "ad side",
+      "tactical"
+    ],
+    "description": "Serve and immediate first ball attack patterns from advantage side with focus on opening the court."
+  },
+  {
+    "id": "ten_tac_003",
+    "sport": "tennis",
+    "name": "Match play pressure points",
+    "type": "tactical",
+    "intensity": "medium",
+    "fitness_levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 45,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 3,
+    "tags": [
+      "match play",
+      "pressure",
+      "mental"
+    ],
+    "description": "Simulated match scenarios starting from break point or tiebreak situations to practice decision making under pressure."
+  },
+  {
+    "id": "univ_rec_001",
+    "sport": "all",
+    "name": "Full body foam rolling",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 20,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "recovery",
+      "foam rolling",
+      "mobility"
+    ],
+    "description": "Systematic foam rolling of major muscle groups for myofascial release and recovery."
+  },
+  {
+    "id": "univ_rec_002",
+    "sport": "all",
+    "name": "Yoga flow for athletes",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 30,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "yoga",
+      "recovery",
+      "flexibility",
+      "mental"
+    ],
+    "description": "Gentle 30 minute yoga flow targeting common athletic tension areas and mental relaxation."
+  },
+  {
+    "id": "univ_rec_003",
+    "sport": "all",
+    "name": "Rest day mobility routine",
+    "type": "recovery",
+    "intensity": "low",
+    "fitness_levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "duration_min": 15,
+    "sessions_per_week_min": 1,
+    "sessions_per_week_max": 7,
+    "tags": [
+      "recovery",
+      "mobility",
+      "rest day"
+    ],
+    "description": "Light mobility circuit for complete rest days keeping joints loose without adding any training stress."
+  }
+]

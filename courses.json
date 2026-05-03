@@ -1,0 +1,3617 @@
+[
+  {
+    "code": "ACC 2151",
+    "name": "Introduction to Accounting",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ACC 2201",
+    "name": "Foundations of Accounting",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ACC 2301",
+    "name": "Accounting Principles I",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": [
+      "Journal Entries",
+      "Balance Sheet",
+      "Income Statement",
+      "Debits and Credits"
+    ]
+  },
+  {
+    "code": "ACC 2302",
+    "name": "Accounting Principles II",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": [
+      "Cash Flow",
+      "Depreciation",
+      "Inventory",
+      "Financial Ratios"
+    ]
+  },
+  {
+    "code": "ACC 3201",
+    "name": "Moroccan Accounting and Taxation",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ACC 3399",
+    "name": "Special Topics in Accounting (3 SCH)",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ACC 4305",
+    "name": "International Accounting",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ACC 5302",
+    "name": "Managerial Accounting",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ACC 5305",
+    "name": "Intermediate Financial Accounting",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ACC 5306",
+    "name": "Auditing Theory and Practice",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ACC 5307",
+    "name": "Auditing Theory and Practice",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ACC 5399",
+    "name": "Special Topics in Accounting",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ACC 6201",
+    "name": "Accounting for Management Planning and Control 2",
+    "department": "Accounting",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "BIO 1400",
+    "name": "Environmental Biology (4 SCH)",
+    "department": "Biology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "BIO 1401",
+    "name": "Principles of Biology 4",
+    "department": "Biology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "BIO 1402",
+    "name": "Environmental Biology",
+    "department": "Biology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "BIO 2301",
+    "name": "Cellular and Molecular Biology (3 SCH)",
+    "department": "Biology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "BIO 3301",
+    "name": "Bio-Organic Chemistry (3 SCH)",
+    "department": "Biology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "BIO 3315",
+    "name": "Biodiversity 3",
+    "department": "Biology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "BIO 4301",
+    "name": "Bioscience for Regulatory Affairs (3 SCH)",
+    "department": "Biology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CHE 1400",
+    "name": "Chemistry and the Environment (4 SCH)",
+    "department": "Chemistry",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CHE 1401",
+    "name": "Chemistry I",
+    "department": "Chemistry",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CHE 1402",
+    "name": "Chemistry II",
+    "department": "Chemistry",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 1301",
+    "name": "Public Speaking (3 SCH)",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 1304",
+    "name": "New Media Technology",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 2301",
+    "name": "Professional Communication",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 2327",
+    "name": "Art and Design Production (3 SCH)",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 2403",
+    "name": "Photography and Visual Story Telling",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 2404",
+    "name": "Introduction to Film Making",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 2427",
+    "name": "Art and Design Production",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3301",
+    "name": "Public Relations Communication",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3303",
+    "name": "Global Communication and Media Policy",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3304",
+    "name": "Alternative Media",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3306",
+    "name": "Global Communication and Media Policy",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3311",
+    "name": "Marketing Communications",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3315",
+    "name": "Media and Gender",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3320",
+    "name": "Communication Theories",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3321",
+    "name": "Moroccan Media and Society",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3328",
+    "name": "Media Analysis",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3330",
+    "name": "Organizational Communication",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3398",
+    "name": "Special Topics in Media",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3399",
+    "name": "Special Topics in Communication",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 3402",
+    "name": "Advanced Film Production",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 4304",
+    "name": "Communication and Development",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 4401",
+    "name": "Digital Advertising Production",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 4405",
+    "name": "Media Production Project Seminar",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5311",
+    "name": "Design Thinking 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5312",
+    "name": "Public Relations and Digital Media 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5313",
+    "name": "Advanced Media and Communication 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5314",
+    "name": "Advance Writing and Strategy Public Relations 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5315",
+    "name": "Advance Writing and Strategy Public Relations 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5316",
+    "name": "Special Topic in Communications 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5317",
+    "name": "Media and Insight Planning 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5318",
+    "name": "Integrated Digital Campaign Development 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5320",
+    "name": "Design Theories and Practice 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5321",
+    "name": "Aesthetic Principles of Interface Design 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5322",
+    "name": "Special Topics in Media 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5323",
+    "name": "Web Design and Usability 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5325",
+    "name": "Design Production",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5398",
+    "name": "Special Topics in Media 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "COM 5399",
+    "name": "Special Topic in Communications 3",
+    "department": "Communication",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 1300",
+    "name": "Introduction to Computers (3 SCH)",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 1401",
+    "name": "Computer Programming",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "Programming Basics",
+      "Variables",
+      "Control Flow",
+      "Functions",
+      "Arrays"
+    ]
+  },
+  {
+    "code": "CSC 1402",
+    "name": "Computer Programming for Engineers",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 2302",
+    "name": "Data Structures",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "Arrays",
+      "Linked Lists",
+      "Stacks",
+      "Queues",
+      "Trees",
+      "Graphs",
+      "Hashing"
+    ]
+  },
+  {
+    "code": "CSC 2305",
+    "name": "Computer Organization and Architecture",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "CPU Architecture",
+      "Memory",
+      "Assembly",
+      "Cache",
+      "I/O"
+    ]
+  },
+  {
+    "code": "CSC 2306",
+    "name": "Object Oriented Programming",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "OOP Concepts",
+      "Classes",
+      "Inheritance",
+      "Polymorphism",
+      "Design Patterns"
+    ]
+  },
+  {
+    "code": "CSC 3061",
+    "name": "Computer Programming Competitions (0 SCH)",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3308",
+    "name": "Data Analysis (with Python)",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3309",
+    "name": "Introduction to Artificial Intelligence",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3310",
+    "name": "Artificial Neural Networks",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3311",
+    "name": "Computer Vision",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3315",
+    "name": "Languages and Compilers",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "Compilers",
+      "Lexical Analysis",
+      "Parsing",
+      "Code Generation",
+      "Grammars"
+    ]
+  },
+  {
+    "code": "CSC 3323",
+    "name": "Analysis of Algorithms",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "Sorting",
+      "Divide and Conquer",
+      "Dynamic Programming",
+      "Graph Algorithms",
+      "Complexity"
+    ]
+  },
+  {
+    "code": "CSC 3324",
+    "name": "Software Engineering",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "SDLC",
+      "Agile",
+      "Requirements",
+      "UML",
+      "Testing",
+      "Design Patterns"
+    ]
+  },
+  {
+    "code": "CSC 3326",
+    "name": "Database Systems",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "SQL",
+      "Relational Model",
+      "Normalization",
+      "Transactions",
+      "Indexing"
+    ]
+  },
+  {
+    "code": "CSC 3328",
+    "name": "Embedded Systems",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3329",
+    "name": "IoT & Big Data Streaming",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3331",
+    "name": "Introduction to Big Data Environment and Applications",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3346",
+    "name": "Data Engineering and Visualization",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3347",
+    "name": "Machine Learning and Data Mining",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3348",
+    "name": "Natural Language Processing and Text Mining",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3349",
+    "name": "Data Warehousing",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3351",
+    "name": "Operating Systems",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "Processes",
+      "Scheduling",
+      "Memory Management",
+      "File Systems",
+      "Synchronization"
+    ]
+  },
+  {
+    "code": "CSC 3357",
+    "name": "Object-oriented Design",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3358",
+    "name": "Blockchain Business Application",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3359",
+    "name": "Software Testing",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3371",
+    "name": "Computer Communications and Networks",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "OSI Model",
+      "TCP/IP",
+      "Routing",
+      "DNS",
+      "HTTP",
+      "Security"
+    ]
+  },
+  {
+    "code": "CSC 3373",
+    "name": "Cloud Computing",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 3374",
+    "name": "Advanced and Distributed Programming Paradigms",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": [
+      "Distributed Systems",
+      "Concurrency",
+      "Functional Programming",
+      "Parallelism"
+    ]
+  },
+  {
+    "code": "CSC 3376",
+    "name": "Systems Programming",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 4303",
+    "name": "Applied Research 3 SCH",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 4306",
+    "name": "Software Project Management",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 4307",
+    "name": "Agile Software Engineering and DevOps",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 4308",
+    "name": "Cyber Security",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 4309",
+    "name": "Enterprise Cloud and Mobile Applications",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 4351",
+    "name": "Statistical Analysis",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 4352",
+    "name": "Big Data Analytics",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 4399",
+    "name": "Special Topics in Computer Science*",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5199",
+    "name": "Advanced Database Systems",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5301",
+    "name": "Advanced Database and Data Warehousing",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5333",
+    "name": "Master\u2019s Thesis (3 SCH)",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5338",
+    "name": "Human Computer Interaction/UX Design",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5341",
+    "name": "Inferential Statistics",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5343",
+    "name": "Master\u2019s Project (3 SCH)",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5345",
+    "name": "Data Mining and Machine Learning",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5346",
+    "name": "Data Engineering and Visualization",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5351",
+    "name": "Computational Neural Networks and Deep Learning",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5354",
+    "name": "Natural Language Processing for Big Data",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5356",
+    "name": "Data Engineering and Visualization",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5358",
+    "name": "Blockchain Application Development",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5360",
+    "name": "Agile Digital Project Management and DevOps",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5361",
+    "name": "Software Architecture and Design",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5373",
+    "name": "Cloud and Edge Computing",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5374",
+    "name": "Cloud and Mobile Edge Computing (3 SCH)",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5376",
+    "name": "Web and Text Mining",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5382",
+    "name": "AI for Digital Transformation",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5399",
+    "name": "Advanced Topics in Computer Science (3 SCH)",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5633",
+    "name": "Master\u2019s Thesis (3 SCH)",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "CSC 5643",
+    "name": "Master\u2019s Project (3 SCH)",
+    "department": "Computer Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 1300",
+    "name": "Introduction to Economics (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 2101",
+    "name": "Foundations of Economics (MBA Program foundation) 1 SCH",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 2201",
+    "name": "Foundations of Economics",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 2301",
+    "name": "Microeconomics",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": [
+      "Supply and Demand",
+      "Elasticity",
+      "Consumer Theory",
+      "Market Structures",
+      "Game Theory"
+    ]
+  },
+  {
+    "code": "ECO 2302",
+    "name": "Macroeconomics",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": [
+      "GDP",
+      "Inflation",
+      "Monetary Policy",
+      "Fiscal Policy",
+      "Exchange Rates"
+    ]
+  },
+  {
+    "code": "ECO 2303",
+    "name": "Economic Analysis (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 2310",
+    "name": "Introduction to International Economics",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 2315",
+    "name": "Environmental Economics and Circular 3",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 2351",
+    "name": "Introduction to Economics",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 3301",
+    "name": "International Trade",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 3302",
+    "name": "Economic Growth and Development (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 3303",
+    "name": "Monetary Economics (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 3304",
+    "name": "Intermediate Microeconomics (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 3305",
+    "name": "Intermediate Macroeconomics (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 3315",
+    "name": "Environmental Policy and Economics I 3",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 3399",
+    "name": "Special Topics in Economics (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 4306",
+    "name": "Economic Development (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 4315",
+    "name": "Environmental Policy and Economics II 3",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 5305",
+    "name": "Managerial Economics",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 5306",
+    "name": "International Trade I (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 5307",
+    "name": "International Trade II (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 5308",
+    "name": "International Trade III (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ECO 5399",
+    "name": "Special Topics in Economics (3 SCH)",
+    "department": "Economics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 1210",
+    "name": "Computer Aided Engineering",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 2201",
+    "name": "Introduction to Engineering and Design",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 2210",
+    "name": "Computer Aided Engineering",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 2301",
+    "name": "Statics",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 2302",
+    "name": "Engineering Economics",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 2311",
+    "name": "Dynamics",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 2353",
+    "name": "Environmental Engineering (3 SCH)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 2391",
+    "name": "Accounting for Engineering Management",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 2402",
+    "name": "Electric Circuits",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 2412",
+    "name": "Mechanics of Materials",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3203",
+    "name": "Applied Undergraduate Research (2 SCH)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3204",
+    "name": "Robotics Competitions (2 SCH)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3281",
+    "name": "Sustainability and Energy Efficiency Competitions (2 SCH)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3301",
+    "name": "Fluid Mechanics",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3302",
+    "name": "Thermodynamics",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3303",
+    "name": "Engineering Statistics",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3304",
+    "name": "Materials Science",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3305",
+    "name": "Systems, Signals, and Control",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3306",
+    "name": "Engineering Instrumentation and Mechatronics",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3310",
+    "name": "Micro-Controllers",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3314",
+    "name": "Power Electronic Systems",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3316",
+    "name": "Control Systems",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3319",
+    "name": "Introduction to FPGA Design for Embedded Systems",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3320",
+    "name": "Industrial Robotics",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3331",
+    "name": "Digital Design",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3351",
+    "name": "International Engineering (3 SCH)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3355",
+    "name": "Introduction to Biotechnology Engineering (3 SCH)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3372",
+    "name": "Innovation and Entrepreneurship (3 SCH)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3390",
+    "name": "Management of Information Resources (3 SCH)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3391",
+    "name": "Principles of Management",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3392",
+    "name": "Operation Research and Optimization",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3393",
+    "name": "Engineering Probability and Statistics",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 3401",
+    "name": "Fluid Mechanics",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 4300",
+    "name": "Internship",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 4303",
+    "name": "Applied Research 3 SCH",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 4313",
+    "name": "Project Management and Business Plan (3 SCH)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 4340",
+    "name": "Honors Independent Study (3 SCH)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 4392",
+    "name": "Project Management",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 4393",
+    "name": "Production and Operations Management",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 4394",
+    "name": "Engineering Stochastic Processes",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 4395",
+    "name": "Management Information Systems (Cross listed with MIS 3301)",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "EGR 4402",
+    "name": "Capstone Design",
+    "department": "Engineering",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ENG 1301",
+    "name": "English Composition I (3 SCH)",
+    "department": "English",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ENG 2301",
+    "name": "Critical Thinking and Written Communication (3 SCH)",
+    "department": "English",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ENG 2302",
+    "name": "Writing for Business (3 SCH)",
+    "department": "English",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ENG 2303",
+    "name": "Technical Writing (3 SCH)",
+    "department": "English",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ENG 2304",
+    "name": "Special Topics in Writing (3 SCH)",
+    "department": "English",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ENG 2311",
+    "name": "Translation",
+    "department": "English",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ENG 2313",
+    "name": "Nonfiction Narrative",
+    "department": "English",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ENG 2320",
+    "name": "Creative Writing",
+    "department": "English",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "ENG 3301",
+    "name": "Writing for the Professions in English (3 SCH)",
+    "department": "English",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 3101",
+    "name": "Foundations of Finance",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 3151",
+    "name": "Introduction to Finance",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 3301",
+    "name": "Principles of Finance",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": [
+      "Time Value of Money",
+      "Risk and Return",
+      "Capital Budgeting",
+      "Financial Markets"
+    ]
+  },
+  {
+    "code": "FIN 3302",
+    "name": "Money and Banking",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 3303",
+    "name": "Corporate Financial Management",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 3305",
+    "name": "Introduction to Islamic Banking and Finance",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 3306",
+    "name": "Corporate Governance",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 3307",
+    "name": "Financial Reporting and Analysis",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 3399",
+    "name": "Special Topics in Finance",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 4304",
+    "name": "International Finance",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 4305",
+    "name": "Financial Intermediation",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 4306",
+    "name": "Financial Investments and Securities Analysis",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 4308",
+    "name": "Financial Futures, Options, and Other Derivative Securities",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5305",
+    "name": "Financial Management",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5306",
+    "name": "International Finance",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5307",
+    "name": "Management of Financial Institutions",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5308",
+    "name": "Market Securities Analysis and Portfolio Management",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5309",
+    "name": "Financial Risk Management",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5310",
+    "name": "Derivative Securities Analysis",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5311",
+    "name": "Money and Capital Markets",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5312",
+    "name": "International Banking Operations",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5313",
+    "name": "Advanced Corporate Finance",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5314",
+    "name": "Capital Budgeting",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 5399",
+    "name": "Special Topics in Finance",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "FIN 6201",
+    "name": "Corporate Financial Management 2",
+    "department": "Finance",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 2301",
+    "name": "Business Statistics",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": [
+      "Descriptive Statistics",
+      "Probability",
+      "Hypothesis Testing",
+      "Regression"
+    ]
+  },
+  {
+    "code": "GBU 2351",
+    "name": "Business Statistics and Quantitative Methods",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 3201",
+    "name": "Basics of Quantitative Methods",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 3203",
+    "name": "Enterprises, Markets, and the Moroccan Economy",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 3302",
+    "name": "Business Law and Ethics",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 3311",
+    "name": "Quantitative Methods in Business",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 3399",
+    "name": "Special Topics in Business",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 4100",
+    "name": "Professional Career Development (1 SCH)",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 4101",
+    "name": "Transitioning To The Business World",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 4308",
+    "name": "Foundations of E-Commerce",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5020",
+    "name": "Research Methodology Seminar",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5301",
+    "name": "Business Law (MSIT) 3 SCH",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5302",
+    "name": "Customs and Tax Laws (3 SCH)",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5303",
+    "name": "Effective Business Negotiation (3 SCH)",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5305",
+    "name": "Business Ethics and Corporate Governance",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5306",
+    "name": "Business Decision Making and Management Science",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5307",
+    "name": "Entrepreneurial Management",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5308",
+    "name": "E-commerce",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5310",
+    "name": "Special Topics in Business (3 SCH)",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5313",
+    "name": "Data Mining",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5314",
+    "name": "Simulation Modeling and Analysis",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5315",
+    "name": "Econometric Tools for Supply Chain Management",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5320",
+    "name": "MBA Final Project",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 5321",
+    "name": "Professional Final Report (3 SCH)",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 6201",
+    "name": "Global Integration I 2",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 6202",
+    "name": "Global Integration II 2",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 6203",
+    "name": "Entrepreneurial Thinking, Design, and Innovation 2",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 6205",
+    "name": "Global Immersion Program I 2",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 6206",
+    "name": "Global Immersion Program II 2",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 6401",
+    "name": "Boot Camp (4 SCH)",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GBU 6601",
+    "name": "Capstone Experience 6",
+    "department": "Business",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 1301",
+    "name": "Introduction to Geography 3",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 2301",
+    "name": "Economic Geography",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 2302",
+    "name": "Political Geography",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 2303",
+    "name": "Geomorphology 3",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 2304",
+    "name": "Climatology 3",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 2305",
+    "name": "Sustainable Earth Systems 3",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 2306",
+    "name": "Geographical Information Systems",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 3301",
+    "name": "Hydrology and Water Resources (3 SCH)",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 3303",
+    "name": "Advanced GIS and Remote Sensing 3",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 3304",
+    "name": "Geo-marketing (3 SCH)",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 3305",
+    "name": "Geomatics 3",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 4301",
+    "name": "Environmental Management",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 4303",
+    "name": "Geospatial Monitoring and Remote Sensing 3",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 4304",
+    "name": "Cartography and Data Visualization 3",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 5311",
+    "name": "Environment and Security",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "GEO 5313",
+    "name": "Globalizing Cities (3 SCH)",
+    "department": "Geography",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 1301",
+    "name": "History of the Arab World (3 SCH)",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 1302",
+    "name": "History of the Arab World (3 SCH)",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 2301",
+    "name": "Contemporary World History (3 SCH)",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 2302",
+    "name": "Modern North Africa & Middle East",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 2310",
+    "name": "Survey of United States History (3 SCH)",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 2371",
+    "name": "Histories of Sub-Saharan Africa",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 3310",
+    "name": "Contemporary Moroccan History",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 3311",
+    "name": "Northern Africa",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 3320",
+    "name": "History of United States Foreign Policy",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 4301",
+    "name": "Modern Imperialism and its Culture",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 5303",
+    "name": "History of the World Economy (3 SCH)",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 5311",
+    "name": "Modern Imperialism and its Culture",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 5312",
+    "name": "Case Study in North African History",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 5326",
+    "name": "Diplomatic History since the Congress of Vienna (3 SCH)",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 5328",
+    "name": "Globalizations in History",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 5361",
+    "name": "History of North Africa",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 5364",
+    "name": "Issues in the History of the Muslim World",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HIS 5365",
+    "name": "History of Religions (3 SCH)",
+    "department": "History",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 2300",
+    "name": "Introduction to Human Resource Development 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 2301",
+    "name": "Business Environment and Ethics for HRD (3 SCH)",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 3302",
+    "name": "Organizational Development and Change",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 3303",
+    "name": "Training and Development 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 3304",
+    "name": "Strategic HRD 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 3305",
+    "name": "Principles of Human Resource Development",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 3306",
+    "name": "Program and Project Management",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 3399",
+    "name": "Special Topics in HRD 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 3401",
+    "name": "Human Capital Management 4",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 4301",
+    "name": "National Human Resource Development",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 4302",
+    "name": "Needs Assessment and Organizational 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 4303",
+    "name": "Leadership and Management Development",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 4304",
+    "name": "Consulting for HRD 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 4305",
+    "name": "Organizational Development and Change for NHRD",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 4306",
+    "name": "Organizational Development & Change 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 4307",
+    "name": "Career Management & Development 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 4308",
+    "name": "Global HRD 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 4309",
+    "name": "Global NHRD",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 4310",
+    "name": "Government Policy in NHRD",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5201",
+    "name": "Business Environment and Ethics for HRD (0 SCH)",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5303",
+    "name": "Human Capital Management (0 SCH)",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5311",
+    "name": "Training and Development 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5312",
+    "name": "Career Development and Talent 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5313",
+    "name": "Organizational Development and Change 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5314",
+    "name": "Strategic HRD 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5321",
+    "name": "Leadership & Management Development 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5322",
+    "name": "Consulting for HRD 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5323",
+    "name": "Performance Management 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5324",
+    "name": "International HRD 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5331",
+    "name": "Needs Assessment and Organizational 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5332",
+    "name": "Social and Organizational Psychology 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5333",
+    "name": "HRD in Public Organizations 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5334",
+    "name": "Knowledge Management 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5335",
+    "name": "Corporate Social Responsibility 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5336",
+    "name": "HRD and Technology 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5337",
+    "name": "Employee Counseling and Wellness 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5338",
+    "name": "Conflict Management 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5339",
+    "name": "Special Topics in HRD 3",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5341",
+    "name": "Research Methods for HRD (3 SCH)",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HRD 5342",
+    "name": "Research Project (3 SCH)",
+    "department": "Human Resources",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 1310",
+    "name": "History and Culture of the Amazigh (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 2301",
+    "name": "Islamic Art and Architecture (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 2302",
+    "name": "Islamic Societies (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 2304",
+    "name": "Islamic Art and Architecture (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 2305",
+    "name": "Science and Society (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 2306",
+    "name": "Comparative Religion (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 2307",
+    "name": "History of Islamic Technology (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 2313",
+    "name": "Religion and the Natural World 3",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 2315",
+    "name": "Environmental Ethics 3",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 2316",
+    "name": "Religion and the Natural World (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 2371",
+    "name": "Popular Culture in Africa",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 3311",
+    "name": "Women and Culture (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 3320",
+    "name": "American Culture (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 3399",
+    "name": "Special Topics in the Humanities (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 3412",
+    "name": "Moroccan Cultural Heritage",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5310",
+    "name": "Amazigh History and Culture",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5312",
+    "name": "Popular Culture in North Africa",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5315",
+    "name": "Culture and Globalization (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5321",
+    "name": "Islamic Art and Architecture",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5323",
+    "name": "Society & Politics in North African Literature and Film",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5360",
+    "name": "Issues in Contemporary Islam",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5361",
+    "name": "Islamic Studies Graduate Seminar",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5362",
+    "name": "Introduction to the Quran and Biography of the Prophet",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5363",
+    "name": "Introduction to Islamic Jurisprudence & Creed",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5365",
+    "name": "Mysticism and Sufism",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5366",
+    "name": "Contemporary Issues in Theology",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5367",
+    "name": "Contemporary Issues in Jurisprudence",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5368",
+    "name": "Special Topics in Religious Studies (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5369",
+    "name": "Special Topics in Islamic Studies",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5395",
+    "name": "Digital Societies, Governments, and Economies (3 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "HUM 5412",
+    "name": "Moroccan Cultural Heritage (4 SCH)",
+    "department": "Humanities",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "LIT 2301",
+    "name": "Major Works of World Literature (3 SCH)",
+    "department": "Literature",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "LIT 2304",
+    "name": "Introduction to Arabic Literature (3 SCH)",
+    "department": "Literature",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "LIT 2305",
+    "name": "Introduction to World Literature in Arabic (3 SCH)",
+    "department": "Literature",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "LIT 3370",
+    "name": "Aesthetics",
+    "department": "Literature",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "LIT 3371",
+    "name": "African Literature",
+    "department": "Literature",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 3101",
+    "name": "Foundations of Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 3151",
+    "name": "Introduction to Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 3301",
+    "name": "Principles of Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": [
+      "Planning",
+      "Organizing",
+      "Leading",
+      "Motivation",
+      "Decision Making"
+    ]
+  },
+  {
+    "code": "MGT 3302",
+    "name": "Entrepreneurship",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 3305",
+    "name": "Organizational Behavior",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 3306",
+    "name": "Conflict Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 3399",
+    "name": "Special Topics in Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 4301",
+    "name": "Business Policy and Corporate Strategy (3 SCH)",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 4303",
+    "name": "Operations Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 4306",
+    "name": "International Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 4307",
+    "name": "Management of Small Enterprises",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 4308",
+    "name": "Management of Change",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 4310",
+    "name": "Tourism and Hospitality Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 4311",
+    "name": "Quality Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 4312",
+    "name": "Project Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 4314",
+    "name": "Cross-Cultural Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5304",
+    "name": "Quality Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5305",
+    "name": "Organization Behavior and Leadership",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5306",
+    "name": "Strategic Management in Global Markets",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5307",
+    "name": "Human Resource Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5310",
+    "name": "Risk and Crisis Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5311",
+    "name": "Diversification and Merger Strategies",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5312",
+    "name": "Power Politics and Leadership for Global Managers",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5313",
+    "name": "Management of Change",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5314",
+    "name": "International Business Strategy",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5315",
+    "name": "Project Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5321",
+    "name": "E-Business Management and the Net Economy",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5322",
+    "name": "Event Management (3 SCH)",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5390",
+    "name": "Corporate Strategy in a Digital Age (3 SCH)",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5391",
+    "name": "Compliance and RegTech (3 SCH)",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5392",
+    "name": "Digital Transformation and Innovation (3 SCH)",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5393",
+    "name": "Organizing for Digital Change (3 SCH)",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 5399",
+    "name": "Special Topics in Management",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 6201",
+    "name": "Managing Human Capital in the Organization 2",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 6202",
+    "name": "CSR, Sustainability and Ethics 2",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 6203",
+    "name": "Effective Negotiation Strategies 2",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 6204",
+    "name": "Leading Organizations 2",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MGT 6205",
+    "name": "Managing Global Operations and Supply Chain 2",
+    "department": "Management",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MIS 3301",
+    "name": "Management Information Systems",
+    "department": "Management Information Systems",
+    "credits": 3,
+    "typical_topics": [
+      "Information Systems",
+      "Databases",
+      "Networking",
+      "Security",
+      "ERP"
+    ]
+  },
+  {
+    "code": "MIS 3399",
+    "name": "Special Topics in Management Information Systems (3 SCH)",
+    "department": "Management Information Systems",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MIS 5301",
+    "name": "Managing Information Systems in Organizations",
+    "department": "Management Information Systems",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 3101",
+    "name": "Foundations of Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 3151",
+    "name": "Introduction to Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 3201",
+    "name": "Foundations of Marketing (MBA program foundation) 2 SCH",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 3301",
+    "name": "Principles of Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": [
+      "Market Segmentation",
+      "Marketing Mix",
+      "Consumer Behavior",
+      "Brand Management"
+    ]
+  },
+  {
+    "code": "MKT 3302",
+    "name": "Advertising and Promotion Management",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 3303",
+    "name": "Consumer Behavior",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 3304",
+    "name": "Fundamentals of Services Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 3305",
+    "name": "Brand Management",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 3399",
+    "name": "Special Topics in Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 4302",
+    "name": "Digital Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 4304",
+    "name": "Marketing Research",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 4305",
+    "name": "Marketing Management",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 4306",
+    "name": "International Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 4307",
+    "name": "Product Management and Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 4311",
+    "name": "E-Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5301",
+    "name": "Marketing Management for the Digital Age",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5302",
+    "name": "Fundamentals of Digital and Social Media Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5303",
+    "name": "Digital Brand Management",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5304",
+    "name": "Applied Marketing Models",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5305",
+    "name": "Advanced Marketing Management",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5306",
+    "name": "International Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5307",
+    "name": "Marketing Research",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5308",
+    "name": "Services Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5309",
+    "name": "Strategic Market Planning",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5310",
+    "name": "Advertising and Promotion Management",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5311",
+    "name": "Web and Social Media Marketing and Analytics",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5312",
+    "name": "Digital Marketing Research Project",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5313",
+    "name": "Digital Marketing Capstone",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5315",
+    "name": "Product Management and Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5316",
+    "name": "Advanced Consumer Behavior",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 5399",
+    "name": "Special Topics in Marketing",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MKT 6201",
+    "name": "Strategic Marketing 2",
+    "department": "Marketing",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "MTH 1304",
+    "name": "Discrete Mathematics",
+    "department": "Mathematics",
+    "credits": 3,
+    "typical_topics": [
+      "Logic",
+      "Sets",
+      "Relations",
+      "Graph Theory",
+      "Combinatorics",
+      "Proof Techniques"
+    ]
+  },
+  {
+    "code": "MTH 2301",
+    "name": "Multivariable Calculus",
+    "department": "Mathematics",
+    "credits": 3,
+    "typical_topics": [
+      "Multivariable Calculus",
+      "Partial Derivatives",
+      "Multiple Integrals",
+      "Vector Fields"
+    ]
+  },
+  {
+    "code": "MTH 2304",
+    "name": "Differential Equations",
+    "department": "Mathematics",
+    "credits": 3,
+    "typical_topics": [
+      "ODE",
+      "Laplace Transform",
+      "Series Solutions",
+      "Systems of ODEs"
+    ]
+  },
+  {
+    "code": "MTH 2320",
+    "name": "Linear and Matric Algebra",
+    "department": "Mathematics",
+    "credits": 3,
+    "typical_topics": [
+      "Vectors",
+      "Matrices",
+      "Eigenvalues",
+      "Linear Transformations",
+      "SVD"
+    ]
+  },
+  {
+    "code": "MTH 3301",
+    "name": "Probability and Statistics for Engineers",
+    "department": "Mathematics",
+    "credits": 3,
+    "typical_topics": [
+      "Probability",
+      "Distributions",
+      "Hypothesis Testing",
+      "Regression",
+      "Confidence Intervals"
+    ]
+  },
+  {
+    "code": "PHI 2301",
+    "name": "Philosophical Thought (3 SCH)",
+    "department": "Philosophy",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PHI 2302",
+    "name": "History of Ideas (3 SCH)",
+    "department": "Philosophy",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PHI 5361",
+    "name": "Philosophy of Religion (3 SCH)",
+    "department": "Philosophy",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PHI 5387",
+    "name": "Islamic Philosophy and the West (3 SCH)",
+    "department": "Philosophy",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PHI 5389",
+    "name": "Modern European Thought (3 SCH)",
+    "department": "Philosophy",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PHY 1400",
+    "name": "Conceptual Physics (4 SCH)",
+    "department": "Physics",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PHY 1401",
+    "name": "Physics I",
+    "department": "Physics",
+    "credits": 3,
+    "typical_topics": [
+      "Kinematics",
+      "Newton Laws",
+      "Energy",
+      "Momentum",
+      "Rotational Motion"
+    ]
+  },
+  {
+    "code": "PHY 1402",
+    "name": "Physics II",
+    "department": "Physics",
+    "credits": 3,
+    "typical_topics": [
+      "Electricity",
+      "Magnetism",
+      "Optics",
+      "Maxwell Equations"
+    ]
+  },
+  {
+    "code": "PSC 2301",
+    "name": "Comparative Political Systems (3 SCH)",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 2302",
+    "name": "Political Theory",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 2310",
+    "name": "The American Political System (3 SCH)",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 2371",
+    "name": "Introduction to African Politics",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 3305",
+    "name": "International Political Economy (3 SCH)",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 3310",
+    "name": "North African Government and Politics",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 3311",
+    "name": "Politics in the Global South",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 3312",
+    "name": "Middle Eastern Politics",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 3315",
+    "name": "Environmental Laws and Policies 3",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 3320",
+    "name": "Introduction to European Union",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 4301",
+    "name": "European Union Foreign Policy",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 4310",
+    "name": "The Politics of Empire",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 5305",
+    "name": "Global Governance (3 SCH)",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 5315",
+    "name": "Water in International and Domestic Politics",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 5350",
+    "name": "Middle Eastern Politics",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 5360",
+    "name": "Foreign Policy and Security of the Middle East States",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 5361",
+    "name": "Religion and Politics (3 SCH)",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 5362",
+    "name": "Islam and Democracy (3 SCH)",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSC 5370",
+    "name": "North African Government and Politics",
+    "department": "Political Science",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 1301",
+    "name": "Introduction to Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": [
+      "Biological Bases",
+      "Sensation",
+      "Memory",
+      "Learning",
+      "Social Psychology"
+    ]
+  },
+  {
+    "code": "PSY 1303",
+    "name": "Clinical Psychology & Psychopathology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 2301",
+    "name": "Cross-Cultural Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 2302",
+    "name": "Cognitive Sciences & Cognitive Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 2303",
+    "name": "Developmental Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 2304",
+    "name": "Psychology of Health",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3301",
+    "name": "Child and Adolescent Psychology (3 SCH)",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3302",
+    "name": "Social and Organizational Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3303",
+    "name": "Psychology of Adulthood and Aging (3 SCH)",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3304",
+    "name": "Industrial/Organization Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3305",
+    "name": "Interpersonal Relations and Conflict Resolution",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3306",
+    "name": "Human Sexuality and Genders",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3308",
+    "name": "Clinical Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3309",
+    "name": "Learning, Motivation, and Reward (3 SCH)",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3391",
+    "name": "Forensic Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3392",
+    "name": "Psychology of Social Media",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3393",
+    "name": "Political Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3395",
+    "name": "Educational Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3397",
+    "name": "Language Acquisition",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3398",
+    "name": "Special Topics in Clinical & Cognitive Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 3399",
+    "name": "Special Topics in Psychology",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 4000",
+    "name": "Careers in Psychology Workshop Series",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 4301",
+    "name": "Psychological Assessments",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 4302",
+    "name": "Theory and Practice of Psychotherapy (3 SCH)",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 4303",
+    "name": "Psychology of Crises (3 SCH)",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "PSY 4304",
+    "name": "Theory and Practice of Psychotherapy",
+    "department": "Psychology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "SOC 1301",
+    "name": "Principles of Sociology (3 SCH)",
+    "department": "Sociology",
+    "credits": 3,
+    "typical_topics": []
+  },
+  {
+    "code": "STA 2301",
+    "name": "Introduction to Statistics (3 SCH)",
+    "department": "Statistics",
+    "credits": 3,
+    "typical_topics": []
+  }
+]
